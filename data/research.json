@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-08",
  "items": [
   {
    "pmid": "42861423",
@@ -32,6 +32,16 @@
    "url": "https://pubmed.ncbi.nlm.nih.gov/42950530/"
   },
   {
+   "pmid": "42927434",
+   "title": "Olfactory Training and Patient-Centered Outcomes Beyond Smell: A Systematic Review and Meta-Analysis",
+   "authors": "Kim JS, Lazieh S, Joseph E et al.",
+   "journal": "Int Forum Allergy Rhinol",
+   "date": "2026-10-25",
+   "type": "Meta-analysis",
+   "doi": "10.1002/alr.70290",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42927434/"
+  },
+  {
    "pmid": "42886997",
    "title": "Cochlear Implantation and Cognitive Function in Adults: A Systematic Review and Meta-analysis",
    "authors": "Joyce CA, Zhang K, Stultiens JJA et al.",
@@ -50,56 +60,6 @@
    "type": "Meta-analysis",
    "doi": "10.1002/hed.70511",
    "url": "https://pubmed.ncbi.nlm.nih.gov/42855971/"
-  },
-  {
-   "pmid": "42843159",
-   "title": "Short-term nasal decongestant as bridge therapy with intranasal corticosteroids in children with persistent allergic rhinitis: A randomized controlled trial",
-   "authors": "Yüksel NC, Sancaklı Ö, Çelebi Çelik F et al.",
-   "journal": "Int J Pediatr Otorhinolaryngol",
-   "date": "2026-10-07",
-   "type": "Randomized trial",
-   "doi": "10.1016/j.ijporl.2026.113036",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42843159/"
-  },
-  {
-   "pmid": "42834346",
-   "title": "Efficacy and Safety of Cisplatin Versus Carboplatin for Patients With Squamous Cell Carcinoma of Head and Neck: A Systematic Review and Meta-Analysis",
-   "authors": "Rahim S, Kumari M, Abid E et al.",
-   "journal": "Head Neck",
-   "date": "2026-10-05",
-   "type": "Meta-analysis",
-   "doi": "10.1002/hed.70485",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42834346/"
-  },
-  {
-   "pmid": "42830011",
-   "title": "Automated pure tone audiometry (PTA) in the assessment of hearing loss in pediatric populations: A systematic review and meta-analysis of diagnostic test accuracy studies",
-   "authors": "Alzubaidi RH, Almania A, Alamri SW et al.",
-   "journal": "Int J Pediatr Otorhinolaryngol",
-   "date": "2026-10-04",
-   "type": "Meta-analysis",
-   "doi": "10.1016/j.ijporl.2026.113020",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42830011/"
-  },
-  {
-   "pmid": "42828822",
-   "title": "Non-usage rates after paediatric cochlear implantation: A systematic review and meta-analysis",
-   "authors": "Au JXY, Tan BKJ, Mandal S et al.",
-   "journal": "Int J Pediatr Otorhinolaryngol",
-   "date": "2026-10-03",
-   "type": "Meta-analysis",
-   "doi": "10.1016/j.ijporl.2026.113033",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42828822/"
-  },
-  {
-   "pmid": "42826367",
-   "title": "Active Middle Ear Implantation for Sensorineural Hearing Loss: A Systematic Review and Meta-Analysis",
-   "authors": "Shapira U, Lifshitz T, Muhanna N et al.",
-   "journal": "Otol Neurotol",
-   "date": "2026-10-02",
-   "type": "Meta-analysis",
-   "doi": "10.1097/MAO.0000000000005081",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42826367/"
   }
  ]
 }
