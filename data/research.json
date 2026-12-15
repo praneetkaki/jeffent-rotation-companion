@@ -1,15 +1,35 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-15",
  "items": [
   {
-   "pmid": "42861423",
-   "title": "Clinical Practice Guideline: Tinnitus Update",
-   "authors": "Adams ME, Cramer JD, Tunkel DE et al.",
-   "journal": "Otolaryngol Head Neck Surg",
-   "date": "2026-10-12",
-   "type": "Guideline",
-   "doi": "10.1002/ohn.70417",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42861423/"
+   "pmid": "42954986",
+   "title": "Nasal Obstruction and Treatment With Oxymetazoline and Corticosteroids: A Randomized Clinical Trial",
+   "authors": "Cruz L, Rammell J, Kallogjeri D et al.",
+   "journal": "JAMA Otolaryngol Head Neck Surg",
+   "date": "2026-10-29",
+   "type": "Randomized trial",
+   "doi": "10.1001/jamaoto.2026.3297",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42954986/"
+  },
+  {
+   "pmid": "42954970",
+   "title": "Technology Use and Hearing Care Intervention Outcomes: A Secondary Analysis of a Randomized Clinical Trial",
+   "authors": "Wang EB, Betz JF, Garcia Morales EE et al.",
+   "journal": "JAMA Otolaryngol Head Neck Surg",
+   "date": "2026-10-29",
+   "type": "Randomized trial",
+   "doi": "10.1001/jamaoto.2026.3331",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42954970/"
+  },
+  {
+   "pmid": "43074150",
+   "title": "Clinical and Demographic Factors Associated With Treatment Response in a Tinnitus Clinical Trial",
+   "authors": "Yazdani Y, Lee EJ, Bhatt K et al.",
+   "journal": "Otol Neurotol",
+   "date": "2026-11-24",
+   "type": "Randomized trial",
+   "doi": "10.1097/MAO.0000000000005126",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43074150/"
   },
   {
    "pmid": "42981808",
@@ -50,16 +70,6 @@
    "type": "Meta-analysis",
    "doi": "10.1097/MAO.0000000000005085",
    "url": "https://pubmed.ncbi.nlm.nih.gov/42886997/"
-  },
-  {
-   "pmid": "42855971",
-   "title": "Mohs vs. Wide Local Excision for Early-Stage (AJCC 0-II) Cutaneous Head and Neck Melanoma: A Meta-Analysis",
-   "authors": "Ardoin A, Vasudevan SS, Rodrigues KC et al.",
-   "journal": "Head Neck",
-   "date": "2026-10-10",
-   "type": "Meta-analysis",
-   "doi": "10.1002/hed.70511",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42855971/"
   }
  ]
 }
