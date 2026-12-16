@@ -232,9 +232,10 @@
     document.documentElement.setAttribute("data-theme", next);
     try { localStorage.setItem("jeffent.theme", next); } catch (e) {}
   }
-  /* Color themes. The default (forest) lives in :root; the rest are
+  /* Color themes. The default is violet. Forest lives in :root; the rest are
      :root[data-palette="..."] blocks at the end of styles.css. */
   var PALETTES = [
+    { id: "violet", name: "White and violet", sw: ["#f5f5f9", "#17171c", "#6a4cf5"], meta: "#17171c" },
     { id: "forest", name: "Forest and paper", sw: ["#f6f4ec", "#0f3e17", "#3f7d5a"], meta: "#0f3e17" },
     { id: "navy", name: "Hospital navy", sw: ["#f3f5f8", "#12335c", "#2a9d8f"], meta: "#12335c" },
     { id: "teal-sand", name: "Teal and sand", sw: ["#f6f2e9", "#0d4a52", "#d98b3a"], meta: "#0d4a52" },
@@ -245,7 +246,7 @@
   ];
   function getPalette() {
     var id; try { id = localStorage.getItem("jeffent.palette"); } catch (e) {}
-    return PALETTES.some(function (p) { return p.id === id; }) ? id : "forest";
+    return PALETTES.some(function (p) { return p.id === id; }) ? id : "violet";
   }
   function applyPalette(id) {
     var root = document.documentElement;
@@ -347,7 +348,7 @@
     });
     var tools = h('<button type="button" class="jump-chip"><span class="jump-main">Tools</span><span class="jump-sub">Audiogram, scores, staging</span><span class="jump-arrow" aria-hidden="true">&rarr;</span></button>');
     tools.addEventListener("click", function () { goTools(); });
-    chips.appendChild(tools);
+    if (chips.children.length < 2) chips.appendChild(tools);
     return row;
   }
 
@@ -2166,7 +2167,7 @@
     }
 
     var total = count.fresh + count.learning + count.review + count.mastered;
-    var parts = [["Mastered", count.mastered, "var(--home-green)"], ["In review", count.review, "var(--accent)"], ["Learning", count.learning, "#e0a030"], ["New", count.fresh, "var(--line)"]];
+    var parts = [["Mastered", count.mastered, "var(--pt-mastered, var(--home-green))"], ["In review", count.review, "var(--accent)"], ["Learning", count.learning, "#e0a030"], ["New", count.fresh, "var(--line)"]];
     var at = 0;
     var stops = parts.map(function (x) {
       var from = at; at += total ? x[1] / total * 100 : 0;
@@ -2306,7 +2307,7 @@
     if (top) dash.appendChild(top);
     grid.firstChild.appendChild(buildTodayPanel());
     if (peek) grid.lastChild.appendChild(peek);
-    if (start) grid.lastChild.appendChild(start);
+    if (start) grid.firstChild.firstChild.appendChild(start);
     if (jump) grid.lastChild.appendChild(jump);
     dash.appendChild(grid);
     if (feed) dash.appendChild(feed);
