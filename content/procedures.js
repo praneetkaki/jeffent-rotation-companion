@@ -89,7 +89,7 @@ window.JEFFENT.register(
            "Indication: failure of appropriate medical therapy plus objective disease on CT/endoscopy.",
            "Read the CT for danger zones, Keros classification of skull-base height: Type 1 (1–3 mm), Type 2 (4–7 mm, most common, ~66%), Type 3 (8–16 mm, the longest lateral lamella and highest skull-base injury risk), plus lamina papyracea integrity, anterior ethmoid artery course, and any dehiscence.",
            "Most feared complications: CSF leak (cribriform/fovea ethmoidalis), orbital injury (medial rectus, optic nerve), carotid injury near the sphenoid.",
-           "Overall context: ESS has an ~0.5% overall complication rate, with CSF leak and orbital injury each ~0.09%."
+           "Overall context: major complications of ESS (CSF leak, orbital injury, significant hemorrhage) are uncommon, about 1% overall."
         ],
         "keySteps": [
            "Decongest; medialize the middle turbinate; identify the uncinate process.",
@@ -294,7 +294,7 @@ window.JEFFENT.register(
         "subspecialty": "Sleep/Airway",
         "scenario": "The same CPAP-intolerant patient has moderate-to-severe OSA, an eligible BMI, and DISE showing anteroposterior tongue-base collapse without complete concentric palatal collapse.",
         "decisionPoints": [
-           "Candidacy (STAR trial / FDA labeling): moderate-to-severe OSA with AHI 15–65, CPAP failure/intolerance, BMI ≤32 (some payers allow <35), central/mixed apneas <25% of total events, and absence of complete concentric palatal collapse on DISE (an absolute contraindication).",
+           "Candidacy (FDA labeling): moderate-to-severe OSA with AHI 15–100, CPAP failure/intolerance, BMI ≤40 (many insurers require under 35), central/mixed apneas <25% of total events, and absence of complete concentric palatal collapse on DISE (an absolute contraindication).",
            "Mechanism: inspiration-synchronized stimulation of the protrusor branches of CN XII (hypoglossal nerve) advances the tongue via genioglossus.",
            "Branch selection is the crux: include the medial (protrusor) division, exclude the lateral (retractor) division and the C1 twig."
         ],
@@ -314,7 +314,7 @@ window.JEFFENT.register(
         "subspecialty": "Cross-Cutting",
         "scenario": "A ventilated ICU patient 4 days after tracheostomy suddenly desaturates and the tube looks partially dislodged during repositioning.",
         "decisionPoints": [
-           "Is the tract mature? No: maturation takes about 5 to 7 days, so do not blindly reinsert an immature tube.",
+           "Is the tract mature? No: maturation takes about 1 to 2 weeks (sooner after a surgical than a percutaneous tracheostomy), so do not blindly reinsert an immature tube.",
            "Secure the airway from above: orally intubate or bag-mask as needed and call for help.",
            "Beware a false passage into pretracheal tissue: confirm intraluminal placement with capnography or bronchoscopy."
         ],

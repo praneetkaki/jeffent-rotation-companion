@@ -270,7 +270,7 @@
     related: [["Head and neck notes", "head-neck-oncology", "clinical"]],
     render: function (root) {
       buildForm(root, [
-        { id: "comp", type: "select", label: "Composition", options: [["0", "Cystic, almost completely cystic, or spongiform (0)"], ["1", "Mixed cystic and solid (1)"], ["2", "Solid or almost completely solid (2)"]], def: 2 },
+        { id: "comp", type: "select", label: "Composition", options: [["0", "Cystic or almost completely cystic (0)"], ["s", "Spongiform (0, add no other points)"], ["1", "Mixed cystic and solid (1)"], ["2", "Solid or almost completely solid (2)"]], def: 3 },
         { id: "echo", type: "select", label: "Echogenicity", options: [["0", "Anechoic (0)"], ["1", "Hyperechoic or isoechoic (1)"], ["2", "Hypoechoic (2)"], ["3", "Very hypoechoic (3)"]], def: 1 },
         { id: "shape", type: "select", label: "Shape", options: [["0", "Wider than tall (0)"], ["3", "Taller than wide (3)"]] },
         { id: "marg", type: "select", label: "Margin", options: [["0", "Smooth or ill-defined (0)"], ["2", "Lobulated or irregular (2)"], ["3", "Extra-thyroidal extension (3)"]] },
@@ -281,7 +281,7 @@
         { id: "f4", type: "check", label: "Punctate echogenic foci (3)" },
         { id: "size", type: "number", label: "Largest dimension (cm)", ph: "for example 1.8" }
       ], function (v) {
-        var pts = (+v.comp) + (+v.echo) + (+v.shape) + (+v.marg) + (v.f2 ? 1 : 0) + (v.f3 ? 2 : 0) + (v.f4 ? 3 : 0);
+        var pts = v.comp === "s" ? 0 : (+v.comp) + (+v.echo) + (+v.shape) + (+v.marg) + (v.f2 ? 1 : 0) + (v.f3 ? 2 : 0) + (v.f4 ? 3 : 0);
         var lvl, lab, fna, fu;
         if (pts === 0) { lvl = 1; lab = "Benign"; fna = null; fu = null; }
         else if (pts <= 2) { lvl = 2; lab = "Not suspicious"; fna = null; fu = null; }
@@ -321,7 +321,7 @@
   var SITES = {
     oral: { name: "Oral cavity", kind: "std", note: "Depth of invasion (DOI) is part of T.",
       T: [["Tis", "Carcinoma in situ"], ["T1", "2 cm or less with DOI 5 mm or less"], ["T2", "2 cm or less with DOI over 5 mm to 10 mm, or over 2 cm to 4 cm with DOI 10 mm or less"],
-        ["T3", "Over 4 cm, or any size with DOI over 10 mm"], ["T4a", "Invades adjacent structures such as cortical bone of the mandible or maxilla, the maxillary sinus, or facial skin"],
+        ["T3", "Over 2 cm to 4 cm with DOI over 10 mm, or over 4 cm with DOI 10 mm or less"], ["T4a", "Over 4 cm with DOI over 10 mm, or invades adjacent structures (through cortical bone of the mandible or maxilla, the maxillary sinus, or facial skin)"],
         ["T4b", "Invades the masticator space, pterygoid plates, or skull base, or encases the internal carotid artery"]] },
     opneg: { name: "Oropharynx, p16 negative", kind: "std", note: "Staged like other HPV-negative head and neck cancer.",
       T: [["Tis", "Carcinoma in situ"], ["T1", "2 cm or less"], ["T2", "Over 2 cm to 4 cm"], ["T3", "Over 4 cm, or extension to the lingual surface of the epiglottis"],

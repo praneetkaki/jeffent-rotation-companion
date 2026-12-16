@@ -3,7 +3,7 @@
 Generated from content/*.js for clinical fact-checking. Every module, card, case, clinical block, table, diagram, glossary entry, and question bank currently in the app is below, in full, with no summarizing or omission. Each item lists its module id and field path so corrections can be traced back to source.
 
 
-_Generated 2026-11-02_
+_Generated 2026-12-16_
 
 > **How to use:** paste a module file below (or ALL.md) into OpenEvidence / any reviewer, followed by an instruction such as
 > "Fact-check every claim against current guidelines, flag anything outdated or wrong, and propose exact replacement wording. Keep our style: no em dashes, plain clinical language."
@@ -433,7 +433,7 @@ Voice/quality clues to the level:
 SpaceKey boundaries/locationExtends toClassic source & why it mattersPeritonsillarBetween the tonsillar capsule and the superior constrictorCan spread laterally into the parapharyngeal spaceTonsillitis → quinsy; trismus, uvular deviation, "hot potato" voiceSubmandibular / sublingualFloor of mouth, split by the mylohyoidCommunicates posteriorly with the parapharyngeal spaceOdontogenic (lower molars); bilateral spread = Ludwig's anginaParapharyngeal (lateral pharyngeal)Inverted cone: skull base to hyoid; carotid sheath in its posterior compartmentCommunicates with the retropharyngeal, submandibular, and carotid spacesThe "crossroads": connects nearly every other space; carotid sheath at riskMasticatorMuscles of mastication plus the ramus/body of the mandibleCommunicates with the parapharyngeal spaceOdontogenic; prominent trismusCarotid sheathCarotid artery, IJV, vagus (CN X)Skull base to mediastinum: a direct longitudinal conduit for descending spreadErosion → hemorrhage; septic thrombophlebitis (Lemierre's)RetropharyngealBuccopharyngeal fascia (anterior) to alar fascia (posterior); midline raphe presentSkull base to roughly C6-T4, where the alar and buccopharyngeal fascia fusePediatric (suppurative RP nodes after a URI); anterior route to the mediastinumDanger space (space 4)Between the alar fascia (anterior) and the prevertebral fascia (posterior); loose areolar tissue, no midline rapheSkull base to the diaphragm (posterior mediastinum, retroperitoneum)A direct, low-resistance conduit from a localized infection to the chestPrevertebralBetween the prevertebral fascia and the vertebral bodiesAlong the spineVertebral osteomyelitis / spinal sourcePretracheal (anterior visceral)Anterior to the trachea, behind the strap musclesDown to the pericardium at the carinaAnterior route to the anterior mediastinum; airway compressionRetropharyngeal vs. danger space boundaries
 Retropharyngeal spaceDanger space (space 4)PositionDirectly behind the pharynxJust behind the retropharyngeal space, separated only by the thin alar fasciaExtentStops where the alar and buccopharyngeal fascia fuse (roughly C6-T4)Skull base to diaphragmMidline rapheYes: limits side-to-side spreadNo: infection spreads contralaterallyIf infectedA contained retropharyngeal abscessSpreads all the way to the posterior mediastinum (descending necrotizing mediastinitis)The alar fascia is the single plane separating a contained abscess from mediastinitis.
 Clinical complications
-ComplicationWhat happensKey pointsLudwig's anginaBilateral submandibular/sublingual cellulitis (usually odontogenic): floor-of-mouth induration, posterior tongue displacement, airway obstructionEarly surgical drainage cuts airway-compromise risk roughly tenfold vs antibiotics alone; secure the airway firstDescending necrotizing mediastinitis (DNM)About 70% descend via the retropharyngeal/danger space to the posterior mediastinumMortality historically 10 to 40%, now roughly 18% with early neck and chest CT, surgical drainage, and planned re-explorationLemierre's syndromeSeptic thrombophlebitis of the IJV (carotid space), classically Fusobacterium after an oropharyngeal infectionSeptic pulmonary emboliCarotid artery erosion/blowoutCarotid sheath involvementA sentinel bleed precedes catastrophic hemorrhageHighest-risk sources are odontogenic (lower molars) and pharyngeal/tonsillar. Risk factors for descent: diabetes, immunocompromise, older age, and multispace involvement (especially retropharyngeal plus parapharyngeal).
+ComplicationWhat happensKey pointsLudwig's anginaBilateral submandibular/sublingual cellulitis (usually odontogenic): floor-of-mouth induration, posterior tongue displacement, airway obstructionSecure the airway first, then IV antibiotics, with surgical drainage for a collection or failure to improveDescending necrotizing mediastinitis (DNM)About 70% descend via the retropharyngeal/danger space to the posterior mediastinumMortality historically 10 to 40%, now roughly 18% with early neck and chest CT, surgical drainage, and planned re-explorationLemierre's syndromeSeptic thrombophlebitis of the IJV (carotid space), classically Fusobacterium after an oropharyngeal infectionSeptic pulmonary emboliCarotid artery erosion/blowoutCarotid sheath involvementA sentinel bleed precedes catastrophic hemorrhageHighest-risk sources are odontogenic (lower molars) and pharyngeal/tonsillar. Risk factors for descent: diabetes, immunocompromise, older age, and multispace involvement (especially retropharyngeal plus parapharyngeal).
 Imaging/management anchor: contrast-enhanced CT neck (extended through the chest if descent is suspected) is the key study, distinguishing a drainable abscess (rim-enhancing collection) from phlegmon and screening the mediastinum. Airway first, then IV broad-spectrum antibiotics covering oral flora (Gram-positive, Gram-negative, anaerobes) plus surgical drainage of any organized collection.
 
 **Three anatomic principles of ENT emergencies** (tags: Pediatric airway · Orbit and brain spread · Cartilage necrosis)
@@ -558,7 +558,7 @@ Beyond the immediate "don't induce vomiting, don't neutralize" rule, the type of
 
 **[caustic-ingestion-endoscopy-grading] Caustic ingestion: endoscopic grading and stricture risk**
 
-Once the airway and hemodynamic status are stable, upper endoscopy (typically within 24 to 48 hours of ingestion; avoid scoping in the friable window after about 48 to 96 hours) grades the depth of injury and guides disposition. This is done carefully, since the injured wall is at its most friable and perforation risk is highest in the first days. A widely used framework grades injury from I (mucosal edema/erythema only) through IIa/IIb (superficial vs deep/circumferential ulceration) to III (transmural necrosis); higher grades carry a substantially higher risk of esophageal stricture developing over the following weeks to months, and grade III injury carries a real risk of perforation and mediastinitis. Patients with higher-grade injuries need close follow-up for dysphagia (the presenting symptom of a developing stricture) and may need serial esophageal dilation.
+Once the airway and hemodynamic status are stable, upper endoscopy (ideally within 24 hours of ingestion, and no later than about 48 hours; avoid scoping in the friable window after about 48 to 96 hours) grades the depth of injury and guides disposition. This is done carefully, since the injured wall is at its most friable and perforation risk is highest in the first days. A widely used framework grades injury from I (mucosal edema/erythema only) through IIa/IIb (superficial vs deep/circumferential ulceration) to III (transmural necrosis); higher grades carry a substantially higher risk of esophageal stricture developing over the following weeks to months, and grade III injury carries a real risk of perforation and mediastinitis. Patients with higher-grade injuries need close follow-up for dysphagia (the presenting symptom of a developing stricture) and may need serial esophageal dilation.
 
 ### Red flags
 - Any airway red flag (stridor, drooling, tripod position, agitation-then-lethargy): secure and protect the airway before pursuing a differential diagnosis.
@@ -2301,7 +2301,7 @@ Teaching: Clinical Pearl: Boggy, fluctuant, bilateral septal swelling after nasa
 
 **[nasal-bone-fracture-card]** tags: FP, clinical, milestones: PC9, PC1, UKMLA: Epistaxis, reviewer: (none)
 - Front: What is the general timing for closed reduction of a nasal bone fracture, and why does timing matter?
-- Back: Typically within 5-10 days in adults (sooner in children, whose bones heal faster), before the fracture fragments begin to fixate or heal in a malaligned position, after which closed reduction becomes ineffective and open techniques may be needed. When the septum is involved, a 2025 systematic review/meta-analysis found early open septoplasty lowered persistent obstruction (about 6% vs 22%) and reduced 3-year revision rates (~6% vs ~31%) versus closed reduction alone: so consider early septal correction rather than closed reduction alone for nasoseptal fractures.
+- Back: Typically within 5-10 days in adults (sooner in children, whose bones heal faster), before the fracture fragments begin to fixate or heal in a malaligned position, after which closed reduction becomes ineffective and open techniques may be needed. When the septum is involved, address it early, since a deviated septum is a common cause of persistent obstruction and deformity after closed reduction.
 - Source: Standard nasal trauma teaching.
 
 **[zygoma-fracture-card]** tags: FP, clinical, milestones: MK1, PC9, UKMLA: Facial/periorbital swelling, reviewer: (none)
@@ -2998,7 +2998,7 @@ Source: ACGME Otolaryngology-Head and Neck Surgery Milestones 2.0 (2021). Scope 
 - Definition: Resection/reconfiguration of the uvula, soft palate, and tonsillar pillars to enlarge the retropalatal airway; effective for palatal-level obstruction but with variable success, so anatomic phenotyping guides selection.
 
 **Hypoglossal nerve stimulation**
-- Definition: An implanted device that protrudes the tongue during inspiration via CN XII stimulation; indicated for moderate-to-severe OSA in patients intolerant of CPAP, with a BMI ≤32 kg/m² and without complete concentric palatal collapse on drug-induced sleep endoscopy.
+- Definition: An implanted device that protrudes the tongue during inspiration via CN XII stimulation; indicated for moderate-to-severe OSA in patients intolerant of CPAP, with a BMI ≤40 kg/m² (many insurers require under 35) and without complete concentric palatal collapse on drug-induced sleep endoscopy.
 
 **Maxillomandibular advancement (MMA)** (also matches: Maxillomandibular advancement, MMA)
 - Definition: Skeletal surgery advancing both jaws to enlarge the entire velo-oro-hypopharyngeal airway; the most effective soft-tissue-sparing surgical option, more durable than UPPP for appropriate candidates.
@@ -6251,7 +6251,7 @@ Watery diarrhea with leukocytosis (may precede diarrhea); prior antibiotic use i
 - Q: What does Friedman staging assess?
   A: Tongue position (modified Mallampati), tonsil size, and BMI. It predicts UPPP success.
 - Q: Criteria for hypoglossal nerve stimulation?
-  A: Moderate-to-severe OSA, failure or intolerance of CPAP, a BMI below the threshold (roughly under 32-35), and no complete concentric palatal collapse on DISE.
+  A: Moderate-to-severe OSA, failure or intolerance of CPAP, a BMI within labeling (40 or less, though many insurers require under 35), and no complete concentric palatal collapse on DISE.
 - Q: Which nerve or muscle does HGNS target?
   A: The hypoglossal nerve, driving genioglossus protrusion to open the retrolingual airway.
 - Q: Common UPPP complications?
@@ -6273,7 +6273,7 @@ Watery diarrhea with leukocytosis (may precede diarrhea); prior antibiotic use i
 - Q: The three implanted components (classic system)?
   A: A stimulation cuff electrode on the medial branches of CN XII, an implantable pulse generator in an infraclavicular pocket, and a respiratory-sensing lead. It was historically placed via a 3-incision technique, and there is now an FDA-approved 2-incision approach.
 - Q: Standard eligibility criteria?
-  A: Moderate-to-severe OSA, documented CPAP intolerance or failure, a BMI below the device threshold (roughly under 32-35), and no complete concentric palatal collapse on DISE, which is a contraindication.
+  A: Moderate-to-severe OSA, documented CPAP intolerance or failure, a BMI within device labeling (40 or less, though many insurers require under 35), and no complete concentric palatal collapse on DISE, which is a contraindication.
 - Q: Why is complete concentric palatal collapse a contraindication?
   A: That collapse pattern does not respond to tongue protrusion and predicts therapy failure, which is why DISE screening is required before implantation.
 - Q: Why is the genioglossus the physiologic target?
@@ -6383,7 +6383,7 @@ Each brief is a two-minute pre-scrub read: the indication, the key steps, the da
 - Decision point: Indication: failure of appropriate medical therapy plus objective disease on CT/endoscopy.
 - Decision point: Read the CT for danger zones, Keros classification of skull-base height: Type 1 (1–3 mm), Type 2 (4–7 mm, most common, ~66%), Type 3 (8–16 mm, the longest lateral lamella and highest skull-base injury risk), plus lamina papyracea integrity, anterior ethmoid artery course, and any dehiscence.
 - Decision point: Most feared complications: CSF leak (cribriform/fovea ethmoidalis), orbital injury (medial rectus, optic nerve), carotid injury near the sphenoid.
-- Decision point: Overall context: ESS has an ~0.5% overall complication rate, with CSF leak and orbital injury each ~0.09%.
+- Decision point: Overall context: major complications of ESS (CSF leak, orbital injury, significant hemorrhage) are uncommon, about 1% overall.
 - Key step: Decongest; medialize the middle turbinate; identify the uncinate process.
 - Key step: Uncinectomy to expose the infundibulum.
 - Key step: Maxillary antrostomy incorporating the natural ostium to avoid recirculation.
@@ -6528,7 +6528,7 @@ Each brief is a two-minute pre-scrub read: the indication, the key steps, the da
 **[hgns] Hypoglossal nerve stimulator (HGNS)** (Sleep/Airway)
 
 - Scenario: The same CPAP-intolerant patient has moderate-to-severe OSA, an eligible BMI, and DISE showing anteroposterior tongue-base collapse without complete concentric palatal collapse.
-- Decision point: Candidacy (STAR trial / FDA labeling): moderate-to-severe OSA with AHI 15–65, CPAP failure/intolerance, BMI ≤32 (some payers allow <35), central/mixed apneas <25% of total events, and absence of complete concentric palatal collapse on DISE (an absolute contraindication).
+- Decision point: Candidacy (FDA labeling): moderate-to-severe OSA with AHI 15–100, CPAP failure/intolerance, BMI ≤40 (many insurers require under 35), central/mixed apneas <25% of total events, and absence of complete concentric palatal collapse on DISE (an absolute contraindication).
 - Decision point: Mechanism: inspiration-synchronized stimulation of the protrusor branches of CN XII (hypoglossal nerve) advances the tongue via genioglossus.
 - Decision point: Branch selection is the crux: include the medial (protrusor) division, exclude the lateral (retractor) division and the C1 twig.
 - Key step: Place EMG electrodes in the tongue; map the three incisions.
@@ -6542,7 +6542,7 @@ Each brief is a two-minute pre-scrub read: the indication, the key steps, the da
 **[trach] Tracheostomy** (Cross-Cutting)
 
 - Scenario: A ventilated ICU patient 4 days after tracheostomy suddenly desaturates and the tube looks partially dislodged during repositioning.
-- Decision point: Is the tract mature? No: maturation takes about 5 to 7 days, so do not blindly reinsert an immature tube.
+- Decision point: Is the tract mature? No: maturation takes about 1 to 2 weeks (sooner after a surgical than a percutaneous tracheostomy), so do not blindly reinsert an immature tube.
 - Decision point: Secure the airway from above: orally intubate or bag-mask as needed and call for help.
 - Decision point: Beware a false passage into pretracheal tissue: confirm intraluminal placement with capnography or bronchoscopy.
 - Key step: Extend the neck; horizontal incision midway between cricoid and sternal notch.
@@ -7086,7 +7086,7 @@ Teaching: Congestion and rhinorrhea without itch/sneeze/conjunctivitis, plus neg
 
 **[abrs-criteria]** tags: RH, clinical, milestones: PC5, UKMLA: Rhinosinusitis, reviewer: (none)
 - Front: When do you suspect acute bacterial rather than viral rhinosinusitis?
-- Back: Symptoms lasting 10 days or more without improvement, severe onset (fever with purulent discharge or facial pain for 3 to 4 days), or double worsening (worse after initial improvement). First-line treatment is amoxicillin-clavulanate; watchful waiting is an option in uncomplicated cases.
+- Back: Symptoms lasting 10 days or more without improvement, severe onset (fever with purulent discharge or facial pain for 3 to 4 days), or double worsening (worse after initial improvement). First-line treatment is amoxicillin with or without clavulanate for 5 to 7 days; watchful waiting is an option in uncomplicated cases.
 - Source: AAO-HNSF Clinical Practice Guideline: Adult Sinusitis (Update), 2025. DRAFT pending faculty review.
 
 **[septal-perforation-saddle]** tags: RH, clinical, milestones: PC5, UKMLA: Nasal obstruction, RED FLAG, reviewer: (none)
@@ -7158,7 +7158,7 @@ Common agents: SCIT typically uses individualized mixes of standardized aeroalle
 
 **[sinusitis-antibiotics]** tags: RH, pharm, milestones: SBP3, PC5, UKMLA: Rhinosinusitis, reviewer: (none)
 - Front: Because most acute rhinosinusitis is viral, antibiotics are reserved for symptoms lasting more than [...] without improvement, or for severe or worsening symptoms.
-- Back: Because most acute rhinosinusitis is viral, antibiotics are reserved for symptoms lasting more than 10 days without improvement, or for severe or worsening symptoms ("double worsening"). First-line therapy in the US is now amoxicillin (500 mg tid or 875 mg bid) rather than amoxicillin-clavulanate, per the 2025 AAO-HNSF update: comparative studies show no better efficacy but more adverse events with clavulanate. Reserve amoxicillin-clavulanate (or high-dose 2 g/125 mg bid) for higher-risk patients: age >65, recent antibiotics or hospitalization, immunocompromise, severe disease, frontal/sphenoid involvement, or high local penicillin-resistant pneumococcus rates. (Note: IDSA still weakly favors amoxicillin-clavulanate first-line: a genuine guideline disagreement.)
+- Back: Because most acute rhinosinusitis is viral, antibiotics are reserved for symptoms lasting more than 10 days without improvement, or for severe or worsening symptoms ("double worsening"). Watchful waiting is an option for uncomplicated cases. When treating, first-line is amoxicillin with or without clavulanate for 5 to 7 days (AAO-HNSF, 2025). Clavulanate or high-dose therapy is favored for higher-risk patients: older age, recent antibiotics or hospitalization, immunocompromise, severe disease, frontal or sphenoid involvement, or high local pneumococcal resistance.
 - Source: AAO-HNSF Adult Sinusitis Update, 2025; IDSA Acute Bacterial Rhinosinusitis Guideline, 2012.
 
 ---
@@ -7229,7 +7229,7 @@ Pressure delivery modes:
 - CPAP: one fixed pressure held constant through inspiration and expiration, the standard workhorse.
 - APAP (auto-titrating): the device senses flow limitation/snoring and adjusts pressure breath-to-breath within a set range; useful when a single fixed pressure is poorly tolerated or the pressure requirement varies.
 - BiPAP (bilevel): separate higher inspiratory and lower expiratory pressures; reserved for high pressure requirements, CPAP intolerance, or a coexisting hypoventilation/CO2-retention problem (obesity hypoventilation, neuromuscular disease, overlap syndrome), not routine OSA.Adherence: the number that defines "CPAP failure": CPAP only works if worn. The widely used (CMS/insurer) adherence definition is &ge;4 hours/night on &ge;70% of nights over a 30-day period.
-Surgery is second-line: discuss referral for patients who are intolerant of or unwilling to use PAP, or whose adherence stays inadequate despite troubleshooting. "CPAP failure" means tried-and-couldn't-tolerate or inadequate response despite use. The ATS (2023) argues the 4 hour/70% rule can worsen access and favors an individualized, patient-centered definition.
+Surgery is second-line: discuss referral for patients who are intolerant of or unwilling to use PAP, or whose adherence stays inadequate despite troubleshooting. "CPAP failure" means tried-and-couldn't-tolerate or inadequate response despite use.
 CPAP Intolerance and the ENT Role: roughly a third to half of patients struggle to adhere. Common reasons include mask discomfort/leak, claustrophobia, aerophagia (swallowed air), and pressure intolerance.
 The ENT-relevant reason is nasal obstruction (septal deviation, turbinate hypertrophy, polyps, valve collapse), which raises nasal resistance and makes delivered pressure uncomfortable or ineffective. This is why ENT evaluation of the nasal airway is key to salvaging a struggling CPAP user.
 Where sleep surgery fits: surgery is generally a CPAP alternative or adjunct, not a first-line replacement.
@@ -7337,7 +7337,7 @@ AHI is the number of apneas + hypopneas per hour of sleep, from polysomnography 
 
 **[epworth] Epworth Sleepiness Scale**
 
-A validated 0-24 self-report questionnaire scoring the likelihood of dozing in 8 everyday situations. ≥10 suggests clinically significant excessive daytime sleepiness. It measures symptom burden, not disease severity: a patient can have severe OSA by AHI with a low Epworth score, or vice versa.
+A validated 0-24 self-report questionnaire scoring the likelihood of dozing in 8 everyday situations. A score above 10 suggests clinically significant excessive daytime sleepiness. It measures symptom burden, not disease severity: a patient can have severe OSA by AHI with a low Epworth score, or vice versa.
 
 **[management-ladder] OSA management ladder**
 
@@ -7365,8 +7365,8 @@ Honest limitation: DISE is a single sedated snapshot, sedation protocols aren't 
 
 **[glp1-osa-pharmacotherapy] Weight-loss pharmacotherapy for OSA (tirzepatide)**
 
-In December 2024, tirzepatide (Zepbound), a dual GIP/GLP-1 receptor agonist, became the first drug FDA-approved for moderate-to-severe OSA in adults with obesity, based on the SURMOUNT-OSA phase 3 trials. Over 52 weeks it reduced AHI by ~20-25 events/h (vs. minimal change on placebo), with ~42-50% of patients reaching disease remission (AHI <5, or <15 without symptoms), alongside ~16-20% weight loss and improvements in hypoxic burden, hsCRP, and systolic BP. Mechanism is primarily weight loss (reducing tongue and parapharyngeal fat), with possible weight-independent effects.
-Key caveats: it is an adjunct to CPAP, not a replacement (there is no direct head-to-head trial), it is for BMI &ge;30 (unlikely to help non-obese or purely anatomic obstruction), weight/AHI regain occurs after discontinuation, and cardiovascular-outcome benefit is unproven. Best positioned as a disease-modifying adjunct, combined with CPAP, for preoperative optimization, or potentially to expand HGNS candidacy, not a blanket CPAP replacement.
+In December 2024, tirzepatide (Zepbound), a dual GIP/GLP-1 receptor agonist, became the first drug FDA-approved for moderate-to-severe OSA in adults with obesity, alongside diet and exercise. It works mainly through weight loss, which reduces tongue and parapharyngeal fat.
+Key caveats: it is an adjunct to CPAP, not a replacement it is for BMI &ge;30 (unlikely to help non-obese or purely anatomic obstruction), and weight and AHI return after it is stopped.
 
 **[surgical-options] Named surgical options and what they target**
 
@@ -7555,7 +7555,7 @@ Teaching: COPD plus classic OSA symptoms should raise overlap syndrome on the di
 
 **[epworth-card]** tags: SL, clinical, milestones: PC4, MK1, UKMLA: Obstructive sleep apnoea, reviewer: (none)
 - Front: What does the Epworth Sleepiness Scale measure, and what score is significant?
-- Back: A 0-24 self-report of the likelihood of dozing in 8 everyday situations, measuring symptom burden (daytime sleepiness), not disease severity by AHI. ≥10 suggests clinically significant excessive daytime sleepiness.
+- Back: A 0-24 self-report of the likelihood of dozing in 8 everyday situations, measuring symptom burden (daytime sleepiness), not disease severity by AHI. A score above 10 suggests clinically significant excessive daytime sleepiness.
 - Source: Standard sleep medicine teaching: Epworth Sleepiness Scale.
 
 **[cpap-first-line-card]** tags: SL, clinical, milestones: PC9, MK2, UKMLA: Obstructive sleep apnoea, reviewer: (none)
@@ -7695,7 +7695,7 @@ Teaching: COPD plus classic OSA symptoms should raise overlap syndrome on the di
 
 **[tirzepatide-osa-card]** tags: SL, clinical, milestones: PC9, MK2, UKMLA: Obstructive sleep apnoea, reviewer: (none)
 - Front: The first drug FDA-approved (December 2024) for moderate-to-severe OSA in adults with obesity is [...].
-- Back: The first drug FDA-approved (December 2024) for moderate-to-severe OSA in adults with obesity is tirzepatide (Zepbound), a dual GIP/GLP-1 receptor agonist. In SURMOUNT-OSA it cut AHI by ~20-25 events/h with ~42-50% remission, but it works mainly through weight loss, requires BMI &ge;30, doesn't match CPAP's efficacy, and AHI regains after stopping.
+- Back: The first drug FDA-approved (December 2024) for moderate-to-severe OSA in adults with obesity is tirzepatide (Zepbound), a dual GIP/GLP-1 receptor agonist. It works mainly through weight loss, is for BMI &ge;30, does not replace CPAP, and AHI returns after stopping.
 - Source: Anderer, JAMA (FDA approval), 2025; Malhotra et al., NEJM (SURMOUNT-OSA), 2024.
 
 **[hgns-branch-anatomy-card]** tags: SL, anatomy, milestones: MK1, PC9, UKMLA: Obstructive sleep apnoea, reviewer: (none)

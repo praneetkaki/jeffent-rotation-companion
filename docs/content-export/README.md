@@ -1,4 +1,4 @@
-# Content export (generated 2026-11-02)
+# Content export (generated 2026-12-16)
 
 Every piece of module content, extracted from `content/*.js`. Regenerate with `node scripts/extract-content-for-review.js`.
 
@@ -10,7 +10,7 @@ Every piece of module content, extracted from `content/*.js`. Regenerate with `n
 |---|---|---|
 | [abbreviations.md](abbreviations.md) | Key Abbreviations | ~4k chars |
 | [anatomy-atlas.md](anatomy-atlas.md) | Anatomy Atlas | ~38k chars |
-| [emergencies-red-flags.md](emergencies-red-flags.md) | Emergencies & Red Flags | ~67k chars |
+| [emergencies-red-flags.md](emergencies-red-flags.md) | Emergencies & Red Flags | ~68k chars |
 | [ent-exam.md](ent-exam.md) | Foundations | ~95k chars |
 | [facial-plastics-trauma.md](facial-plastics-trauma.md) | Facial Plastics & Trauma | ~72k chars |
 | [frameworks.md](frameworks.md) | Curriculum framework registry | ~1k chars |
@@ -23,5 +23,5 @@ Every piece of module content, extracted from `content/*.js`. Regenerate with `n
 | [pimp-questions.md](pimp-questions.md) | Frequently Asked Questions (rounds/procedures) | ~30k chars |
 | [procedures-2min.md](procedures-2min.md) | 2-Minute Procedure Prep | ~38k chars |
 | [rhinology-sinus.md](rhinology-sinus.md) | Rhinology & Sinus | ~54k chars |
-| [sleep-osa.md](sleep-osa.md) | Sleep Surgery & OSA | ~73k chars |
+| [sleep-osa.md](sleep-osa.md) | Sleep Surgery & OSA | ~72k chars |
 | [ukmla.md](ukmla.md) | UKMLA scope registry | ~1k chars |

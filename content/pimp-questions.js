@@ -557,7 +557,7 @@ window.JEFFENT.pimp = {
         },
         {
           "q": "Criteria for hypoglossal nerve stimulation?",
-          "a": "Moderate-to-severe OSA, failure or intolerance of CPAP, a BMI below the threshold (roughly under 32-35), and no complete concentric palatal collapse on DISE."
+          "a": "Moderate-to-severe OSA, failure or intolerance of CPAP, a BMI within labeling (40 or less, though many insurers require under 35), and no complete concentric palatal collapse on DISE."
         },
         {
           "q": "Which nerve or muscle does HGNS target?",
@@ -605,7 +605,7 @@ window.JEFFENT.pimp = {
         },
         {
           "q": "Standard eligibility criteria?",
-          "a": "Moderate-to-severe OSA, documented CPAP intolerance or failure, a BMI below the device threshold (roughly under 32-35), and no complete concentric palatal collapse on DISE, which is a contraindication."
+          "a": "Moderate-to-severe OSA, documented CPAP intolerance or failure, a BMI within device labeling (40 or less, though many insurers require under 35), and no complete concentric palatal collapse on DISE, which is a contraindication."
         },
         {
           "q": "Why is complete concentric palatal collapse a contraindication?",

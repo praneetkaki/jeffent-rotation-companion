@@ -1,6 +1,6 @@
 # Sleep Surgery & OSA
 
-_Generated 2026-11-02 from content/*.js_
+_Generated 2026-12-16 from content/*.js_
 
 > **How to use:** paste a module file below (or ALL.md) into OpenEvidence / any reviewer, followed by an instruction such as
 > "Fact-check every claim against current guidelines, flag anything outdated or wrong, and propose exact replacement wording. Keep our style: no em dashes, plain clinical language."
@@ -74,7 +74,7 @@ Pressure delivery modes:
 - CPAP: one fixed pressure held constant through inspiration and expiration, the standard workhorse.
 - APAP (auto-titrating): the device senses flow limitation/snoring and adjusts pressure breath-to-breath within a set range; useful when a single fixed pressure is poorly tolerated or the pressure requirement varies.
 - BiPAP (bilevel): separate higher inspiratory and lower expiratory pressures; reserved for high pressure requirements, CPAP intolerance, or a coexisting hypoventilation/CO2-retention problem (obesity hypoventilation, neuromuscular disease, overlap syndrome), not routine OSA.Adherence: the number that defines "CPAP failure": CPAP only works if worn. The widely used (CMS/insurer) adherence definition is &ge;4 hours/night on &ge;70% of nights over a 30-day period.
-Surgery is second-line: discuss referral for patients who are intolerant of or unwilling to use PAP, or whose adherence stays inadequate despite troubleshooting. "CPAP failure" means tried-and-couldn't-tolerate or inadequate response despite use. The ATS (2023) argues the 4 hour/70% rule can worsen access and favors an individualized, patient-centered definition.
+Surgery is second-line: discuss referral for patients who are intolerant of or unwilling to use PAP, or whose adherence stays inadequate despite troubleshooting. "CPAP failure" means tried-and-couldn't-tolerate or inadequate response despite use.
 CPAP Intolerance and the ENT Role: roughly a third to half of patients struggle to adhere. Common reasons include mask discomfort/leak, claustrophobia, aerophagia (swallowed air), and pressure intolerance.
 The ENT-relevant reason is nasal obstruction (septal deviation, turbinate hypertrophy, polyps, valve collapse), which raises nasal resistance and makes delivered pressure uncomfortable or ineffective. This is why ENT evaluation of the nasal airway is key to salvaging a struggling CPAP user.
 Where sleep surgery fits: surgery is generally a CPAP alternative or adjunct, not a first-line replacement.
@@ -182,7 +182,7 @@ AHI is the number of apneas + hypopneas per hour of sleep, from polysomnography 
 
 **[epworth] Epworth Sleepiness Scale**
 
-A validated 0-24 self-report questionnaire scoring the likelihood of dozing in 8 everyday situations. ≥10 suggests clinically significant excessive daytime sleepiness. It measures symptom burden, not disease severity: a patient can have severe OSA by AHI with a low Epworth score, or vice versa.
+A validated 0-24 self-report questionnaire scoring the likelihood of dozing in 8 everyday situations. A score above 10 suggests clinically significant excessive daytime sleepiness. It measures symptom burden, not disease severity: a patient can have severe OSA by AHI with a low Epworth score, or vice versa.
 
 **[management-ladder] OSA management ladder**
 
@@ -210,8 +210,8 @@ Honest limitation: DISE is a single sedated snapshot, sedation protocols aren't 
 
 **[glp1-osa-pharmacotherapy] Weight-loss pharmacotherapy for OSA (tirzepatide)**
 
-In December 2024, tirzepatide (Zepbound), a dual GIP/GLP-1 receptor agonist, became the first drug FDA-approved for moderate-to-severe OSA in adults with obesity, based on the SURMOUNT-OSA phase 3 trials. Over 52 weeks it reduced AHI by ~20-25 events/h (vs. minimal change on placebo), with ~42-50% of patients reaching disease remission (AHI <5, or <15 without symptoms), alongside ~16-20% weight loss and improvements in hypoxic burden, hsCRP, and systolic BP. Mechanism is primarily weight loss (reducing tongue and parapharyngeal fat), with possible weight-independent effects.
-Key caveats: it is an adjunct to CPAP, not a replacement (there is no direct head-to-head trial), it is for BMI &ge;30 (unlikely to help non-obese or purely anatomic obstruction), weight/AHI regain occurs after discontinuation, and cardiovascular-outcome benefit is unproven. Best positioned as a disease-modifying adjunct, combined with CPAP, for preoperative optimization, or potentially to expand HGNS candidacy, not a blanket CPAP replacement.
+In December 2024, tirzepatide (Zepbound), a dual GIP/GLP-1 receptor agonist, became the first drug FDA-approved for moderate-to-severe OSA in adults with obesity, alongside diet and exercise. It works mainly through weight loss, which reduces tongue and parapharyngeal fat.
+Key caveats: it is an adjunct to CPAP, not a replacement it is for BMI &ge;30 (unlikely to help non-obese or purely anatomic obstruction), and weight and AHI return after it is stopped.
 
 **[surgical-options] Named surgical options and what they target**
 
@@ -400,7 +400,7 @@ Teaching: COPD plus classic OSA symptoms should raise overlap syndrome on the di
 
 **[epworth-card]** tags: SL, clinical, milestones: PC4, MK1, UKMLA: Obstructive sleep apnoea, reviewer: (none)
 - Front: What does the Epworth Sleepiness Scale measure, and what score is significant?
-- Back: A 0-24 self-report of the likelihood of dozing in 8 everyday situations, measuring symptom burden (daytime sleepiness), not disease severity by AHI. ≥10 suggests clinically significant excessive daytime sleepiness.
+- Back: A 0-24 self-report of the likelihood of dozing in 8 everyday situations, measuring symptom burden (daytime sleepiness), not disease severity by AHI. A score above 10 suggests clinically significant excessive daytime sleepiness.
 - Source: Standard sleep medicine teaching: Epworth Sleepiness Scale.
 
 **[cpap-first-line-card]** tags: SL, clinical, milestones: PC9, MK2, UKMLA: Obstructive sleep apnoea, reviewer: (none)
@@ -540,7 +540,7 @@ Teaching: COPD plus classic OSA symptoms should raise overlap syndrome on the di
 
 **[tirzepatide-osa-card]** tags: SL, clinical, milestones: PC9, MK2, UKMLA: Obstructive sleep apnoea, reviewer: (none)
 - Front: The first drug FDA-approved (December 2024) for moderate-to-severe OSA in adults with obesity is [...].
-- Back: The first drug FDA-approved (December 2024) for moderate-to-severe OSA in adults with obesity is tirzepatide (Zepbound), a dual GIP/GLP-1 receptor agonist. In SURMOUNT-OSA it cut AHI by ~20-25 events/h with ~42-50% remission, but it works mainly through weight loss, requires BMI &ge;30, doesn't match CPAP's efficacy, and AHI regains after stopping.
+- Back: The first drug FDA-approved (December 2024) for moderate-to-severe OSA in adults with obesity is tirzepatide (Zepbound), a dual GIP/GLP-1 receptor agonist. It works mainly through weight loss, is for BMI &ge;30, does not replace CPAP, and AHI returns after stopping.
 - Source: Anderer, JAMA (FDA approval), 2025; Malhotra et al., NEJM (SURMOUNT-OSA), 2024.
 
 **[hgns-branch-anatomy-card]** tags: SL, anatomy, milestones: MK1, PC9, UKMLA: Obstructive sleep apnoea, reviewer: (none)

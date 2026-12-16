@@ -1,6 +1,6 @@
 # Glossary (inline term popovers)
 
-_Generated 2026-11-02 from content/*.js_
+_Generated 2026-12-16 from content/*.js_
 
 > **How to use:** paste a module file below (or ALL.md) into OpenEvidence / any reviewer, followed by an instruction such as
 > "Fact-check every claim against current guidelines, flag anything outdated or wrong, and propose exact replacement wording. Keep our style: no em dashes, plain clinical language."
@@ -581,7 +581,7 @@ _Generated 2026-11-02 from content/*.js_
 - Definition: Resection/reconfiguration of the uvula, soft palate, and tonsillar pillars to enlarge the retropalatal airway; effective for palatal-level obstruction but with variable success, so anatomic phenotyping guides selection.
 
 **Hypoglossal nerve stimulation**
-- Definition: An implanted device that protrudes the tongue during inspiration via CN XII stimulation; indicated for moderate-to-severe OSA in patients intolerant of CPAP, with a BMI ≤32 kg/m² and without complete concentric palatal collapse on drug-induced sleep endoscopy.
+- Definition: An implanted device that protrudes the tongue during inspiration via CN XII stimulation; indicated for moderate-to-severe OSA in patients intolerant of CPAP, with a BMI ≤40 kg/m² (many insurers require under 35) and without complete concentric palatal collapse on drug-induced sleep endoscopy.
 
 **Maxillomandibular advancement (MMA)** (also matches: Maxillomandibular advancement, MMA)
 - Definition: Skeletal surgery advancing both jaws to enlarge the entire velo-oro-hypopharyngeal airway; the most effective soft-tissue-sparing surgical option, more durable than UPPP for appropriate candidates.

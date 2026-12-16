@@ -1,6 +1,6 @@
 # Facial Plastics & Trauma
 
-_Generated 2026-11-02 from content/*.js_
+_Generated 2026-12-16 from content/*.js_
 
 > **How to use:** paste a module file below (or ALL.md) into OpenEvidence / any reviewer, followed by an instruction such as
 > "Fact-check every claim against current guidelines, flag anything outdated or wrong, and propose exact replacement wording. Keep our style: no em dashes, plain clinical language."
@@ -536,7 +536,7 @@ Teaching: Clinical Pearl: Boggy, fluctuant, bilateral septal swelling after nasa
 
 **[nasal-bone-fracture-card]** tags: FP, clinical, milestones: PC9, PC1, UKMLA: Epistaxis, reviewer: (none)
 - Front: What is the general timing for closed reduction of a nasal bone fracture, and why does timing matter?
-- Back: Typically within 5-10 days in adults (sooner in children, whose bones heal faster), before the fracture fragments begin to fixate or heal in a malaligned position, after which closed reduction becomes ineffective and open techniques may be needed. When the septum is involved, a 2025 systematic review/meta-analysis found early open septoplasty lowered persistent obstruction (about 6% vs 22%) and reduced 3-year revision rates (~6% vs ~31%) versus closed reduction alone: so consider early septal correction rather than closed reduction alone for nasoseptal fractures.
+- Back: Typically within 5-10 days in adults (sooner in children, whose bones heal faster), before the fracture fragments begin to fixate or heal in a malaligned position, after which closed reduction becomes ineffective and open techniques may be needed. When the septum is involved, address it early, since a deviated septum is a common cause of persistent obstruction and deformity after closed reduction.
 - Source: Standard nasal trauma teaching.
 
 **[zygoma-fracture-card]** tags: FP, clinical, milestones: MK1, PC9, UKMLA: Facial/periorbital swelling, reviewer: (none)

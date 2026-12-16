@@ -118,7 +118,7 @@
     return wrap;
   }
   if (window.JEFFENT_TOOLS) window.JEFFENT_TOOLS.makeSelect = buildCustomSelect;
-  function stripHtml(html) { var d = document.createElement("div"); d.innerHTML = html || ""; return (d.textContent || "").trim(); }
+  function stripHtml(html) { var d = document.createElement("div"); d.innerHTML = String(html || "").replace(/<\/(p|li|h[1-6]|div|tr|td|th|figcaption|figure|ul|ol|table)>|<br\s*\/?>/gi, "$& "); return (d.textContent || "").trim(); }
   /* Wraps every case-insensitive occurrence of `q` in `text` with a highlight
    * mark, escaping everything else. Used to show the searched phrase inside
    * the search-results dropdown. Falls back to plain escaped text if `q` is
@@ -454,6 +454,9 @@
 
   /* ---------- navigation ---------- */
   function showScreen(id) {
+    var incoming = el("screen-" + id);
+    if (incoming) incoming.style.setProperty("--sx", (navDir < 0 ? -12 : 12) + "px");
+    navDir = 1;
     SCREENS.forEach(function (s) { el("screen-" + s).hidden = (s !== id); });
     document.body.classList.toggle("on-home", id === "home");
     document.body.classList.toggle("on-welcome", id === "welcome");
@@ -487,8 +490,10 @@
     if (state.screen === "weak") return { fn: "weak" };
     return null;
   }
+  var navDir = 1; /* 1 = forward, -1 = back; read by showScreen for the slide direction */
   function pushNav() {
     if (navSuppress) return;
+    navDir = 1;
     var snap = navSnapshot();
     if (snap) navStack.push(snap);
     updateBackButton();
@@ -499,6 +504,7 @@
   }
   function goBack() {
     if (!navStack.length) return;
+    navDir = -1;
     var prev = navStack.pop();
     navSuppress = true;
     if (prev.fn === "home") goHome();
@@ -1457,12 +1463,12 @@
      called after the SVG is actually in the DOM (a transition on
      stroke-dashoffset needs the "from" value painted on one frame before
      the "to" value is set on the next). */
-  function animateMasteryRing(container) {
+  function animateMasteryRing(container, instant) {
     if (!container) return;
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     container.querySelectorAll(".mastery-ring-fill[data-target-offset]").forEach(function (circle) {
       var target = circle.getAttribute("data-target-offset");
-      if (reduce) { circle.style.strokeDashoffset = target; return; }
+      if (reduce || instant) { circle.style.strokeDashoffset = target; return; }
       requestAnimationFrame(function () {
         requestAnimationFrame(function () { circle.style.strokeDashoffset = target; });
       });
@@ -1520,10 +1526,16 @@
     var indicator = bar.querySelector(".filter-pill-indicator");
     var activePill = bar.querySelector(".filter-pill.active");
     if (!indicator || !activePill) return;
-    indicator.style.width = activePill.offsetWidth + "px";
-    indicator.style.height = activePill.offsetHeight + "px";
-    indicator.style.left = activePill.offsetLeft + "px";
-    indicator.style.top = activePill.offsetTop + "px";
+    placeIndicator(indicator, activePill.offsetLeft, activePill.offsetTop, activePill.offsetWidth, activePill.offsetHeight);
+  }
+  /* Slides a pill/underline with transform (not left/top). The first placement skips the transition. */
+  function placeIndicator(ind, x, y, w, hgt) {
+    var first = !ind._placed;
+    if (first) ind.style.transition = "none";
+    if (w != null) ind.style.width = w + "px";
+    if (hgt != null) ind.style.height = hgt + "px";
+    ind.style.transform = "translate(" + x + "px," + y + "px)";
+    if (first) { void ind.offsetWidth; ind.style.transition = ""; if (w > 0 || w == null) ind._placed = true; }
   }
 
   /* Re-triggers a staggered fade-in-up on whichever tiles/rows are visible
@@ -1848,12 +1860,22 @@
     }).catch(function () {});
   }
 
+  /* The Home count-ups and ring draws play once per calendar day (plan 004). */
+  function homeIntroSeen() {
+    var key = "jeffent.homeIntro", day = localDayKey();
+    try {
+      if (localStorage.getItem(key) === day) return true;
+      localStorage.setItem(key, day);
+    } catch (e) {}
+    return false;
+  }
   function renderHome() {
     var allMods = window.JEFFENT.modules;
     var agg = aggregateStats(allMods);
     var pct = agg.total ? Math.round((agg.mastered / agg.total) * 100) : 0;
     var reviewedCount = allMods.filter(isReviewed).length;
     var streak = getStreak();
+    var seenIntro = homeIntroSeen();
     var snapInfo = recordMasterySnapshot();
     var deltas = masteryDeltas(snapInfo);
     var deltaChip = "";
@@ -2029,7 +2051,7 @@
       var n = rp.querySelector(".bp-ring-n");
       var target = n ? parseInt(n.textContent, 10) : 0;
       var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (!n || !target || reduced) return;
+      if (!n || !target || reduced || seenIntro) return;
       var t0 = null;
       function tick(ts) {
         if (t0 === null) t0 = ts;
@@ -2041,7 +2063,11 @@
       window.requestAnimationFrame(tick);
     })();
 
-    (window.requestAnimationFrame || setTimeout)(function () {
+    if (seenIntro) {
+      heroSec.classList.add("home-static");
+      rp.querySelectorAll(".bp-ring").forEach(function (el) { el.style.strokeDashoffset = el.getAttribute("data-off"); });
+      cp.classList.add("is-in");
+    } else (window.requestAnimationFrame || setTimeout)(function () {
       (window.requestAnimationFrame || setTimeout)(function () {
         rp.querySelectorAll(".bp-ring").forEach(function (el) { el.style.strokeDashoffset = el.getAttribute("data-off"); });
         cp.classList.add("is-in");
@@ -2092,8 +2118,15 @@
     }
     window.addEventListener("scroll", hideCue, { passive: true });
     root.appendChild(heroSec);
-    animateStatCounts(bento);
-    animateMasteryRing(bento);
+    if (seenIntro) {
+      [].forEach.call(bento.querySelectorAll("[data-count]"), function (node) {
+        node.textContent = (parseInt(node.getAttribute("data-count"), 10) || 0) + (node.getAttribute("data-suffix") || "");
+      });
+      animateMasteryRing(bento, true);
+    } else {
+      animateStatCounts(bento);
+      animateMasteryRing(bento);
+    }
     buildHomeShowcase(root, allMods);
 
     var sectionHead = h(
@@ -2605,10 +2638,7 @@
     var indicator = tabbar.querySelector(".tab-pill-indicator");
     var activeTab = tabbar.querySelector('.tab[aria-selected="true"]');
     if (!indicator || !activeTab) return;
-    indicator.style.width = activeTab.offsetWidth + "px";
-    indicator.style.height = activeTab.offsetHeight + "px";
-    indicator.style.left = activeTab.offsetLeft + "px";
-    indicator.style.top = activeTab.offsetTop + "px";
+    placeIndicator(indicator, activeTab.offsetLeft, 0, activeTab.offsetWidth, null);
   }
 
   function emptyNote(text) { return h('<p class="empty-note">' + esc(text) + '</p>'); }
@@ -3106,6 +3136,7 @@
       setLessonLearned(mod.id, item, now);
       btn.setAttribute("aria-pressed", now ? "true" : "false");
       btn.querySelector("span").textContent = now ? "Learned" : "Mark as learned";
+      if (now) { btn.classList.remove("just-done"); void btn.offsetWidth; btn.classList.add("just-done"); }
       var navItems = document.querySelectorAll(".lesson-nav-item.active");
       [].forEach.call(navItems, function (n) { n.classList.toggle("learned", now); });
     });
@@ -3373,8 +3404,7 @@
     function positionIndicator() {
       var active = filterBar.querySelector(".tg-filter.active");
       if (!active) return;
-      indicator.style.left = active.offsetLeft + "px";
-      indicator.style.width = active.offsetWidth + "px";
+      placeIndicator(indicator, active.offsetLeft, 0, active.offsetWidth, null);
     }
     setTimeout(positionIndicator, 0);
     filterBar.querySelectorAll(".tg-filter").forEach(function (pill) {
@@ -4599,7 +4629,8 @@
     if (!ses || ses.done) {
       var panel = h(
         '<div class="study-shell"><div class="done-panel">' +
-          '<div class="big">✓ Session complete</div>' +
+          '<svg class="done-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="m15 27 8 8 15-17"/></svg>' +
+          '<div class="big">Session complete</div>' +
           '<p class="sub" style="margin:12px auto 22px;">Spaced-repetition scheduling saved to this browser. Come back tomorrow for the next set.</p>' +
         '</div></div>'
       );
@@ -7248,11 +7279,33 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") { hidePrev(); hidePop(); } });
   }
 
+  /* Figures fade in once decoded; until then they show a quiet placeholder (see .img-pending in styles.css). */
+  function initImageLoading() {
+    function done(img) { img.classList.remove("img-pending"); img.classList.add("img-loaded"); }
+    function watch(img) {
+      if (!img || img.tagName !== "IMG" || img._watched) return;
+      if (!/note-fig|tg-media|diagram|dg-|lesson|zoomable/.test((img.className || "") + " " + (img.parentNode && img.parentNode.className || ""))) return;
+      img._watched = true;
+      if (img.complete && img.naturalWidth) { img.classList.add("img-loaded"); return; }
+      img.classList.add("img-pending");
+      img.addEventListener("load", function () { done(img); });
+      img.addEventListener("error", function () { img.classList.remove("img-pending"); });
+    }
+    function scan(root) { [].forEach.call((root || document).querySelectorAll("img"), watch); }
+    if (window.MutationObserver) {
+      new MutationObserver(function (muts) {
+        muts.forEach(function (m) { [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) { if (n.tagName === "IMG") watch(n); else scan(n); } }); });
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+    scan(document);
+  }
+
   /* ---------- boot ---------- */
   function boot() {
     var totalModules = window.JEFFENT.modules.length;
     var activeTracks = TRACKS.filter(function (t) { return modulesFor(t.id).length > 0; }).length;
     initSidebarCollapsedState();
+    initImageLoading();
     initTheme();
     initSettings();
     initSearch();

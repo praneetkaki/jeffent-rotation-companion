@@ -1,6 +1,6 @@
 # Frequently Asked Questions (rounds/procedures)
 
-_Generated 2026-11-02 from content/*.js_
+_Generated 2026-12-16 from content/*.js_
 
 > **How to use:** paste a module file below (or ALL.md) into OpenEvidence / any reviewer, followed by an instruction such as
 > "Fact-check every claim against current guidelines, flag anything outdated or wrong, and propose exact replacement wording. Keep our style: no em dashes, plain clinical language."
@@ -254,7 +254,7 @@ _Generated 2026-11-02 from content/*.js_
 - Q: What does Friedman staging assess?
   A: Tongue position (modified Mallampati), tonsil size, and BMI. It predicts UPPP success.
 - Q: Criteria for hypoglossal nerve stimulation?
-  A: Moderate-to-severe OSA, failure or intolerance of CPAP, a BMI below the threshold (roughly under 32-35), and no complete concentric palatal collapse on DISE.
+  A: Moderate-to-severe OSA, failure or intolerance of CPAP, a BMI within labeling (40 or less, though many insurers require under 35), and no complete concentric palatal collapse on DISE.
 - Q: Which nerve or muscle does HGNS target?
   A: The hypoglossal nerve, driving genioglossus protrusion to open the retrolingual airway.
 - Q: Common UPPP complications?
@@ -276,7 +276,7 @@ _Generated 2026-11-02 from content/*.js_
 - Q: The three implanted components (classic system)?
   A: A stimulation cuff electrode on the medial branches of CN XII, an implantable pulse generator in an infraclavicular pocket, and a respiratory-sensing lead. It was historically placed via a 3-incision technique, and there is now an FDA-approved 2-incision approach.
 - Q: Standard eligibility criteria?
-  A: Moderate-to-severe OSA, documented CPAP intolerance or failure, a BMI below the device threshold (roughly under 32-35), and no complete concentric palatal collapse on DISE, which is a contraindication.
+  A: Moderate-to-severe OSA, documented CPAP intolerance or failure, a BMI within device labeling (40 or less, though many insurers require under 35), and no complete concentric palatal collapse on DISE, which is a contraindication.
 - Q: Why is complete concentric palatal collapse a contraindication?
   A: That collapse pattern does not respond to tongue protrusion and predicts therapy failure, which is why DISE screening is required before implantation.
 - Q: Why is the genioglossus the physiologic target?

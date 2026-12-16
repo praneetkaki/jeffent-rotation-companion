@@ -1,6 +1,6 @@
 # Rhinology & Sinus
 
-_Generated 2026-11-02 from content/*.js_
+_Generated 2026-12-16 from content/*.js_
 
 > **How to use:** paste a module file below (or ALL.md) into OpenEvidence / any reviewer, followed by an instruction such as
 > "Fact-check every claim against current guidelines, flag anything outdated or wrong, and propose exact replacement wording. Keep our style: no em dashes, plain clinical language."
@@ -414,7 +414,7 @@ Teaching: Congestion and rhinorrhea without itch/sneeze/conjunctivitis, plus neg
 
 **[abrs-criteria]** tags: RH, clinical, milestones: PC5, UKMLA: Rhinosinusitis, reviewer: (none)
 - Front: When do you suspect acute bacterial rather than viral rhinosinusitis?
-- Back: Symptoms lasting 10 days or more without improvement, severe onset (fever with purulent discharge or facial pain for 3 to 4 days), or double worsening (worse after initial improvement). First-line treatment is amoxicillin-clavulanate; watchful waiting is an option in uncomplicated cases.
+- Back: Symptoms lasting 10 days or more without improvement, severe onset (fever with purulent discharge or facial pain for 3 to 4 days), or double worsening (worse after initial improvement). First-line treatment is amoxicillin with or without clavulanate for 5 to 7 days; watchful waiting is an option in uncomplicated cases.
 - Source: AAO-HNSF Clinical Practice Guideline: Adult Sinusitis (Update), 2025. DRAFT pending faculty review.
 
 **[septal-perforation-saddle]** tags: RH, clinical, milestones: PC5, UKMLA: Nasal obstruction, RED FLAG, reviewer: (none)
@@ -486,5 +486,5 @@ Common agents: SCIT typically uses individualized mixes of standardized aeroalle
 
 **[sinusitis-antibiotics]** tags: RH, pharm, milestones: SBP3, PC5, UKMLA: Rhinosinusitis, reviewer: (none)
 - Front: Because most acute rhinosinusitis is viral, antibiotics are reserved for symptoms lasting more than [...] without improvement, or for severe or worsening symptoms.
-- Back: Because most acute rhinosinusitis is viral, antibiotics are reserved for symptoms lasting more than 10 days without improvement, or for severe or worsening symptoms ("double worsening"). First-line therapy in the US is now amoxicillin (500 mg tid or 875 mg bid) rather than amoxicillin-clavulanate, per the 2025 AAO-HNSF update: comparative studies show no better efficacy but more adverse events with clavulanate. Reserve amoxicillin-clavulanate (or high-dose 2 g/125 mg bid) for higher-risk patients: age >65, recent antibiotics or hospitalization, immunocompromise, severe disease, frontal/sphenoid involvement, or high local penicillin-resistant pneumococcus rates. (Note: IDSA still weakly favors amoxicillin-clavulanate first-line: a genuine guideline disagreement.)
+- Back: Because most acute rhinosinusitis is viral, antibiotics are reserved for symptoms lasting more than 10 days without improvement, or for severe or worsening symptoms ("double worsening"). Watchful waiting is an option for uncomplicated cases. When treating, first-line is amoxicillin with or without clavulanate for 5 to 7 days (AAO-HNSF, 2025). Clavulanate or high-dose therapy is favored for higher-risk patients: older age, recent antibiotics or hospitalization, immunocompromise, severe disease, frontal or sphenoid involvement, or high local pneumococcal resistance.
 - Source: AAO-HNSF Adult Sinusitis Update, 2025; IDSA Acute Bacterial Rhinosinusitis Guideline, 2012.

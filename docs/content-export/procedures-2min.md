@@ -1,6 +1,6 @@
 # 2-Minute Procedure Prep
 
-_Generated 2026-11-02 from content/*.js_
+_Generated 2026-12-16 from content/*.js_
 
 > **How to use:** paste a module file below (or ALL.md) into OpenEvidence / any reviewer, followed by an instruction such as
 > "Fact-check every claim against current guidelines, flag anything outdated or wrong, and propose exact replacement wording. Keep our style: no em dashes, plain clinical language."
@@ -80,7 +80,7 @@ Each brief is a two-minute pre-scrub read: the indication, the key steps, the da
 - Decision point: Indication: failure of appropriate medical therapy plus objective disease on CT/endoscopy.
 - Decision point: Read the CT for danger zones, Keros classification of skull-base height: Type 1 (1–3 mm), Type 2 (4–7 mm, most common, ~66%), Type 3 (8–16 mm, the longest lateral lamella and highest skull-base injury risk), plus lamina papyracea integrity, anterior ethmoid artery course, and any dehiscence.
 - Decision point: Most feared complications: CSF leak (cribriform/fovea ethmoidalis), orbital injury (medial rectus, optic nerve), carotid injury near the sphenoid.
-- Decision point: Overall context: ESS has an ~0.5% overall complication rate, with CSF leak and orbital injury each ~0.09%.
+- Decision point: Overall context: major complications of ESS (CSF leak, orbital injury, significant hemorrhage) are uncommon, about 1% overall.
 - Key step: Decongest; medialize the middle turbinate; identify the uncinate process.
 - Key step: Uncinectomy to expose the infundibulum.
 - Key step: Maxillary antrostomy incorporating the natural ostium to avoid recirculation.
@@ -225,7 +225,7 @@ Each brief is a two-minute pre-scrub read: the indication, the key steps, the da
 **[hgns] Hypoglossal nerve stimulator (HGNS)** (Sleep/Airway)
 
 - Scenario: The same CPAP-intolerant patient has moderate-to-severe OSA, an eligible BMI, and DISE showing anteroposterior tongue-base collapse without complete concentric palatal collapse.
-- Decision point: Candidacy (STAR trial / FDA labeling): moderate-to-severe OSA with AHI 15–65, CPAP failure/intolerance, BMI ≤32 (some payers allow <35), central/mixed apneas <25% of total events, and absence of complete concentric palatal collapse on DISE (an absolute contraindication).
+- Decision point: Candidacy (FDA labeling): moderate-to-severe OSA with AHI 15–100, CPAP failure/intolerance, BMI ≤40 (many insurers require under 35), central/mixed apneas <25% of total events, and absence of complete concentric palatal collapse on DISE (an absolute contraindication).
 - Decision point: Mechanism: inspiration-synchronized stimulation of the protrusor branches of CN XII (hypoglossal nerve) advances the tongue via genioglossus.
 - Decision point: Branch selection is the crux: include the medial (protrusor) division, exclude the lateral (retractor) division and the C1 twig.
 - Key step: Place EMG electrodes in the tongue; map the three incisions.
@@ -239,7 +239,7 @@ Each brief is a two-minute pre-scrub read: the indication, the key steps, the da
 **[trach] Tracheostomy** (Cross-Cutting)
 
 - Scenario: A ventilated ICU patient 4 days after tracheostomy suddenly desaturates and the tube looks partially dislodged during repositioning.
-- Decision point: Is the tract mature? No: maturation takes about 5 to 7 days, so do not blindly reinsert an immature tube.
+- Decision point: Is the tract mature? No: maturation takes about 1 to 2 weeks (sooner after a surgical than a percutaneous tracheostomy), so do not blindly reinsert an immature tube.
 - Decision point: Secure the airway from above: orally intubate or bag-mask as needed and call for help.
 - Decision point: Beware a false passage into pretracheal tissue: confirm intraluminal placement with capnography or bronchoscopy.
 - Key step: Extend the neck; horizontal incision midway between cricoid and sternal notch.
