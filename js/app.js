@@ -3176,6 +3176,14 @@
     });
   }
 
+  /* Tints any paragraph or list item that opens with a bold "Pearl" label. */
+  function markPearls(root) {
+    [].forEach.call(root.querySelectorAll("strong:first-child"), function (s) {
+      var box = s.parentNode;
+      if (/^\s*(clinical )?pearl/i.test(s.textContent) && !/^H[2-4]$/.test(box.tagName) && !box.classList.contains("note-h")) box.classList.add("pearl-note");
+    });
+  }
+
   function enhanceLessonBody(main, noteItem) {
     var body = main.querySelector(".anatomy-detail-body");
     if (!body) return;
@@ -3189,8 +3197,10 @@
       c.classList.add("note-h");
       c.id = "lh-" + heads.length;
       if (/clinical relevance|clinical pearl|pitfall|red flag/i.test(c.textContent)) c.classList.add("is-clinical");
+      if (/clinical relevance|pearl/i.test(c.textContent)) c.classList.add("is-pearl");
       heads.push(c);
     });
+    markPearls(body);
     var anchor = body;
     if (noteItem && noteItem.keyPoints && noteItem.keyPoints.length) {
       var kp = h('<aside class="lesson-keypoints" aria-label="Key points"><div class="lk-label mono">Key points</div><ul></ul></aside>');
@@ -4417,7 +4427,11 @@
       );
       addStage("q", st);
     });
-    if (c.teaching) addStage("teach", h('<section><div class="cu-label mono">Teaching point</div><div class="cu-locked-note">Finish the questions above to unlock.</div><div class="teach cu-ans" hidden>' + c.teaching + '</div><div class="case-controls"></div></section>'));
+    if (c.teaching) {
+      var teachSec = h('<section><div class="cu-label mono">Teaching point</div><div class="cu-locked-note">Finish the questions above to unlock.</div><div class="teach cu-ans" hidden>' + c.teaching + '</div><div class="case-controls"></div></section>');
+      markPearls(teachSec);
+      addStage("teach", teachSec);
+    }
     addStage("end", h('<section class="cu-end"><div class="case-controls"></div></section>'));
 
     function qDone(i) { return !!cs.rev[i]; }

@@ -4054,3 +4054,14 @@ body { font-variant-numeric: tabular-nums; }
 @media (min-width: 1200px) { .lesson-shell:not(.proc-shell):has(.lesson-side) { grid-template-columns: 252px minmax(0, 1fr) 190px; } }
 .lesson-nav-progress ~ .lesson-nav-list .lesson-nav-item { gap: var(--sp-8); padding-left: var(--sp-8); padding-right: var(--sp-8); }
 .lesson-nav-time { font-size: 11px; white-space: nowrap; }
+/* Clinical pearls: light green */
+.note-h.is-clinical.is-pearl + ul, .note-h.is-clinical.is-pearl + ol, .note-h.is-clinical.is-pearl + p, .pearl-note,
+.lesson-main > .panel.pearl, .tabpane[data-pane="clinical"] > .panel.pearl, .proc-pearl {
+  background: color-mix(in srgb, var(--good) 11%, var(--surface)); border: 0; border-left: 3px solid var(--good); }
+.note-h.is-clinical.is-pearl + p, .pearl-note { padding: var(--sp-12) var(--sp-16); border-radius: 0 var(--r-lg) var(--r-lg) 0; }
+li.pearl-note { list-style-position: inside; }
+.note-h.is-pearl::before { background: var(--good); }
+.proc-pearl .proc-callout-label { color: var(--good); }
+/* Next lesson: full row, left aligned */
+.lesson-foot .lesson-next { grid-column: 1 / -1; justify-content: flex-start; text-align: left; }
+.lesson-foot .lesson-next:first-child { border-top: 0; }
