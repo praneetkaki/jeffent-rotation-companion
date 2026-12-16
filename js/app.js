@@ -1772,7 +1772,7 @@
         items.slice(0, expanded ? items.length : SHOW).forEach(function (it, i) {
           var d = /^(\d{4})-(\d{2})-(\d{2})/.exec(it.date || "");
           var cite = d ? d[1] + " " + months[+d[2] - 1] + " " + (+d[3]) : "";
-          ul.appendChild(h('<li class="research-item"><span class="research-type">' + esc(it.type) + '</span><div class="research-body">' +
+          ul.appendChild(h('<li class="research-item" data-type="' + esc(String(it.type).split(" ")[0].toLowerCase()) + '"><span class="research-type">' + esc(it.type) + '</span><div class="research-body">' +
             '<a class="research-title" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.title) + '</a>' +
             (it.authors ? '<div class="research-auth">' + esc(it.authors) + '</div>' : '') +
             '<div class="research-cit"><span class="research-journal">' + esc(it.journal) + '</span> · ' + esc(cite) + ' · PMID ' + esc(it.pmid) + '</div></div></li>'));
@@ -2913,6 +2913,7 @@
       appendRelatedCases(built.main, mod, notes[topic.index]);
       appendLearnedBar(built.main, mod, pane, topic);
       appendNextLessonNav(built.main, mod, pane, notes, diagrams, topic);
+      groupLessonFoot(built.main);
       linkGlossaryTerms(built.main);
       enhanceReferenceTables(built.main);
       if (mod.id === ACTIVE_RECALL_MODULE_ID && state.activeRecall) applyActiveRecallMask(built.main);
@@ -2931,6 +2932,7 @@
       appendRelatedCardsCta(built2.main, mod, dgTitle, topic);
       appendLearnedBar(built2.main, mod, pane, topic);
       appendNextLessonNav(built2.main, mod, pane, notes, diagrams, topic);
+      groupLessonFoot(built2.main);
       linkGlossaryTerms(built2.main);
       enhanceReferenceTables(built2.main);
       pane.appendChild(built2.shell);
@@ -2989,7 +2991,13 @@
       var lastKind = null;
       list.forEach(function (item) {
         if (item.kind !== lastKind) {
-          navList.appendChild(h('<div class="lesson-nav-group">' + (item.kind === "note" ? "Notes" : "Diagrams") + '</div>'));
+          var group = h('<button type="button" class="lesson-nav-group" aria-expanded="true">' + (item.kind === "note" ? "Notes" : "Diagrams") + '</button>');
+          group.addEventListener("click", function () {
+            var open = group.getAttribute("aria-expanded") !== "true";
+            group.setAttribute("aria-expanded", open ? "true" : "false");
+            for (var n = group.nextElementSibling; n && !n.classList.contains("lesson-nav-group"); n = n.nextElementSibling) n.hidden = !open;
+          });
+          navList.appendChild(group);
           lastKind = item.kind;
         }
         var isActive = item.kind === topic.kind && item.index === topic.index;
@@ -3007,7 +3015,9 @@
         }
         navList.appendChild(btn);
       });
+      nav.insertBefore(h('<div class="lesson-nav-progress"><span></span><i><b></b></i></div>'), nav.firstChild.nextSibling);
       nav.appendChild(navList);
+      paintLessonProgress(nav);
       grid.appendChild(nav);
     }
 
@@ -3219,6 +3229,14 @@
     }
   }
 
+  function paintLessonProgress(nav) {
+    var box = nav.querySelector(".lesson-nav-progress");
+    if (!box) return;
+    var all = nav.querySelectorAll(".lesson-nav-item").length, done = nav.querySelectorAll(".lesson-nav-item.learned").length;
+    box.querySelector("span").textContent = done + " of " + all + " learned";
+    box.querySelector("b").style.width = (all ? done / all * 100 : 0) + "%";
+  }
+
   function appendLearnedBar(main, mod, pane, topic) {
     var item = { kind: topic.kind, index: topic.index };
     var on = isLessonLearned(mod.id, item);
@@ -3234,6 +3252,7 @@
       if (now) { btn.classList.remove("just-done"); void btn.offsetWidth; btn.classList.add("just-done"); }
       var navItems = document.querySelectorAll(".lesson-nav-item.active");
       [].forEach.call(navItems, function (n) { n.classList.toggle("learned", now); });
+      [].forEach.call(document.querySelectorAll(".lesson-nav"), paintLessonProgress);
     });
     main.appendChild(bar);
   }
@@ -3260,6 +3279,24 @@
       window.scrollTo(0, 0);
     });
     main.appendChild(btn);
+  }
+
+  /* One closing card for a lesson: practice, then learned + next. On wide
+     screens the key points and practice sit in a right column instead. */
+  function groupLessonFoot(main) {
+    if (window.matchMedia("(min-width: 1200px)").matches) {
+      var extras = main.querySelectorAll(".lesson-keypoints, :scope > .topic-study-cta");
+      if (extras.length) {
+        var side = h('<aside class="lesson-side" aria-label="Key points and practice"></aside>');
+        [].forEach.call(extras, function (n) { side.appendChild(n); });
+        main.parentNode.appendChild(side);
+      }
+    }
+    var parts = main.querySelectorAll(":scope > .topic-study-cta, :scope > .lesson-learned, :scope > .lesson-next");
+    if (!parts.length) return;
+    var foot = h('<div class="lesson-foot"></div>');
+    [].forEach.call(parts, function (n) { foot.appendChild(n); });
+    main.appendChild(foot);
   }
 
   /* Updates the slim sticky strip's current-section label, when present. */
