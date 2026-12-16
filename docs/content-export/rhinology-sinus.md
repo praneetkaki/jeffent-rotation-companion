@@ -26,16 +26,12 @@ _Generated 2026-12-16 from content/*.js_
 
 **The paranasal sinuses: drainage & danger zones** (tags: Sinus drainage · Orbital danger zone · Cavernous sinus)
 
-[figure: Drainage pathways of frontal/maxillary/ethmoid/sphenoid sinuses and the adjacent danger zones (orbit, skull base, cavernous sinus).]
-- Frontal: drains via the frontal recess into the middle meatus; borders the anterior cranial fossa.
-- Maxillary: largest sinus; ostium sits high on its medial wall (gravity-independent drainage). Floor relates to molar/premolar roots (odontogenic sinusitis).
-- Ethmoid: anterior cells → middle meatus, posterior cells → superior meatus; separated from the orbit by the paper-thin lamina papyracea, which is the route for orbital complications.
-- Sphenoid: drains via the sphenoethmoidal recess; borders the optic nerve, carotid artery, cavernous sinus, and pituitary, making it the highest-stakes sinus surgically.
+[figure: Drainage pathways of frontal/maxillary/ethmoid/sphenoid sinuses and the adjacent danger zones (orbit, skull base, cavernous sinus).]SinusDrains toBordersFrontalMiddle meatus, via the frontal recessAnterior cranial fossaMaxillary (largest)Middle meatus; ostium high on the medial wall (gravity-independent)Molar and premolar roots at the floor (odontogenic sinusitis)EthmoidAnterior cells: middle meatus. Posterior cells: superior meatusOrbit, across the paper-thin lamina papyracea: the route for orbital complicationsSphenoidSphenoethmoidal recessOptic nerve, carotid artery, cavernous sinus, pituitary: highest-stakes sinus surgically
 
 **Blood supply of the nose** (tags: Kiesselbach's plexus · Anterior epistaxis · Sphenopalatine (posterior))
 
 [figure: Little's area/Kiesselbach's plexus vascular convergence and anterior vs posterior epistaxis sources.]
-- Little's area (Kiesselbach's plexus) on the anterior septum is where four vessels converge: anterior ethmoidal (internal carotid to ophthalmic), sphenopalatine and greater palatine (external carotid to maxillary), and superior labial (external carotid to facial).
+- Little's area (Kiesselbach's plexus) on the anterior septum is where the four vessels below converge.ArteryCarotid systemParent vesselAnterior ethmoidalInternalOphthalmicSphenopalatineExternalMaxillaryGreater palatineExternalMaxillarySuperior labialExternalFacial
 - About 80-90% of nosebleeds are anterior, from this plexus.
 - Posterior bleeds (about 10-20%) come from terminal branches of the sphenopalatine artery: heavier, harder to see, and more likely in older or anticoagulated patients.
 

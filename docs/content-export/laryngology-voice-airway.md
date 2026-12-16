@@ -27,10 +27,7 @@ _Generated 2026-12-16 from content/*.js_
 **Three subsites: supraglottis, glottis, subglottis** (tags: Laryngeal subsites · Glottic cancer · Cancer staging)
 
 [figure: Coronal division of the larynx into supraglottis, glottis, and subglottis, the basis for cancer staging and airway localization.]
-- The backbone of laryngeal cancer staging and of localizing airway pathology.
-- Supraglottis (epiglottis, false folds, ventricle): rich lymphatics, so cancers present later with neck nodes.
-- Glottis (true vocal folds): sparse lymphatics, so cancer causes hoarseness early and is often caught before it spreads.
-- Subglottis (begins about 1 cm below the free edge of the true folds and extends to the inferior border of the cricoid): the narrowest part of a child's airway and the site of subglottic stenosis.Clinical pearl: laryngeal cancer is strongly associated with tobacco and alcohol use. Because the glottis has sparse lymphatics, glottic cancers tend to present early with hoarseness and carry the best prognosis, while supraglottic and subglottic cancers, with richer lymphatic drainage or a more silent growth pattern, tend to present later and carry a worse prognosis.
+- The backbone of laryngeal cancer staging and of localizing airway pathology.SubsiteWhat to knowSupraglottis(epiglottis, false folds, ventricle): rich lymphatics, so cancers present later with neck nodes.Glottis(true vocal folds): sparse lymphatics, so cancer causes hoarseness early and is often caught before it spreads.Subglottis(begins about 1 cm below the free edge of the true folds and extends to the inferior border of the cricoid): the narrowest part of a child's airway and the site of subglottic stenosis.Clinical pearl: laryngeal cancer is strongly associated with tobacco and alcohol use. Because the glottis has sparse lymphatics, glottic cancers tend to present early with hoarseness and carry the best prognosis, while supraglottic and subglottic cancers, with richer lymphatic drainage or a more silent growth pattern, tend to present later and carry a worse prognosis.
 
 **Vocal fold layers** (tags: Cover-body model · Lamina propria layers · Reinke's space)
 

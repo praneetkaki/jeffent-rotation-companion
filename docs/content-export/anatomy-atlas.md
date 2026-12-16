@@ -36,11 +36,7 @@ Clinical Relevance
 
 **Paranasal sinuses** (tags: Paranasal sinuses · Drainage pathways · Sinusitis)
 
-[figure: The four paranasal sinuses and where each one drains.]
-- Maxillary (largest): ostium sits high on the medial wall and drains into the middle meatus, a drainage-against-gravity design that makes maxillary sinusitis common.
-- Frontal: drains via the frontonasal duct into the middle meatus.
-- Ethmoid: anterior cells drain to the middle meatus, posterior cells to the superior meatus.
-- Sphenoid: drains into the sphenoethmoidal recess; lies close to the pituitary, optic nerve, and cavernous sinus, so sphenoid disease can have neuro-ophthalmic consequences.
+[figure: The four paranasal sinuses and where each one drains.]SinusDrainageMaxillary(largest): ostium sits high on the medial wall and drains into the middle meatus, a drainage-against-gravity design that makes maxillary sinusitis common.FrontalDrains via the frontonasal duct into the middle meatus.EthmoidAnterior cells drain to the middle meatus, posterior cells to the superior meatus.SphenoidDrains into the sphenoethmoidal recess; lies close to the pituitary, optic nerve, and cavernous sinus, so sphenoid disease can have neuro-ophthalmic consequences.
 
 **The neck as fascial layers and triangles** (tags: Fascial planes · Neck triangles · Neck mass)
 
@@ -79,10 +75,7 @@ ExitNervesCombined palsy suggestsJugular foramenIX, X, XILower-cranial-nerve pal
 **Facial nerve: intratemporal segments** (tags: Facial nerve segments · Bell's palsy · Ramsay Hunt)
 
 [figure: The labyrinthine, tympanic, and mastoid intratemporal segments of the facial nerve and the geniculate ganglion (Ramsay Hunt syndrome).]
-- Three intratemporal segments: labyrinthine, tympanic, and mastoid, meeting at the geniculate ganglion (between labyrinthine and tympanic).
-- Labyrinthine: narrowest and most vulnerable to swelling; the segment most often compressed in Bell's palsy.
-- Tympanic: runs along the medial middle-ear wall just above the oval window; at risk in cholesteatoma and middle-ear surgery.
-- Mastoid (vertical): descends to the stylomastoid foramen, giving off the nerve to stapedius and the chorda tympani.
+- Three intratemporal segments: labyrinthine, tympanic, and mastoid, meeting at the geniculate ganglion (between labyrinthine and tympanic).SegmentCourse and relevanceLabyrinthineNarrowest and most vulnerable to swelling; the segment most often compressed in Bell's palsy.TympanicRuns along the medial middle-ear wall just above the oval window; at risk in cholesteatoma and middle-ear surgery.Mastoid (vertical)Descends to the stylomastoid foramen, giving off the nerve to stapedius and the chorda tympani.
 - Ramsay Hunt syndrome (herpes zoster oticus): zoster reactivation at the geniculate ganglion; facial palsy with a vesicular ear-canal/pinna rash, usually more severe and slower to recover than Bell's palsy.
 
 **Branchial arch, pouch, and cleft embryology** (tags: Branchial arches · Pouches and clefts · Neck anomalies)

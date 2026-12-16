@@ -80,11 +80,7 @@ Bony anatomy (the basics)
 **Zygomaticomaxillary Complex (ZMC) Anatomy** (tags: Zygoma · Four-point articulation · ZMC fracture)
 
 [figure: Left zygomatic bone in situ and the bones it articulates with.]The zygoma is the main lateral buttress of the midface, forming the malar prominence and the lateral/inferior orbital walls; it's the second most common facial fracture after the nasal bones. Because it's a stout bone suspended between four articulations, force displaces the whole complex rather than fracturing it in isolation: why a 'tripod fracture' is better called a quadripod/ZMC fracture.
-Four articulations
-- Zygomaticofrontal (ZF) suture: lateral orbital rim, a palpable step-off.
-- Zygomaticomaxillary suture/infraorbital rim: carries the infraorbital nerve (V2).
-- Zygomaticotemporal suture: the zygomatic arch.
-- Zygomaticosphenoid suture: lateral orbital wall, deep in the orbit.Highest-yield clinical points
+Four articulationsArticulationWhere and why it mattersZygomaticofrontal (ZF) sutureLateral orbital rim, a palpable step-off.Zygomaticomaxillary suture/infraorbital rimCarries the infraorbital nerve (V2).Zygomaticotemporal sutureThe zygomatic arch.Zygomaticosphenoid sutureLateral orbital wall, deep in the orbit.Highest-yield clinical points
 - The zygomaticosphenoid suture is the key to reduction: alignment at the lateral orbital wall is the most reliable indicator of adequate 3-D reduction, because other sutures can look aligned while the complex is still rotated.
 - Classic clinical triad: malar (cheek) flattening, trismus (a depressed arch/body impinges on the coronoid process and temporalis), and infraorbital nerve hypesthesia (numb cheek, lateral nose, upper lip, upper teeth).
 - Orbital overlap: ZMC fractures commonly cause orbital-floor findings (enophthalmos, diplopia, possible globe injury); always do a visual acuity/globe check.
@@ -113,10 +109,7 @@ Highest-yield clinical points
 **Trigeminal Nerve (CN V) Anatomy** (tags: Trigeminal divisions · Facial sensation · Skull-base foramina)
 
 [figure: Trigeminal ganglion with the maxillary and mandibular branches.]CN V is the main sensory nerve of the face (and motor to the muscles of mastication via V3). It has three divisions, each exiting the skull through its own foramen and each supplying a horizontal band of the face: a sensory deficit in one band points directly to the injured region in facial trauma.
-Three divisions
-- V1 Ophthalmic (superior orbital fissure): forehead, upper eyelid, cornea, dorsum of nose; cutaneous branches supraorbital + supratrochlear.
-- V2 Maxillary (foramen rotundum -> infraorbital foramen): midface: lower eyelid, lateral nose, cheek, upper lip, upper teeth, palate; cutaneous branch is the infraorbital nerve.
-- V3 Mandibular (foramen ovale -> mental foramen): lower face: lower lip, chin, lower teeth, anterior two-thirds of tongue (general sensation), plus motor to the muscles of mastication; cutaneous branch is the mental nerve.Highest-yield clinical points
+Three divisionsDivisionSuppliesV1 Ophthalmic(superior orbital fissure): forehead, upper eyelid, cornea, dorsum of nose; cutaneous branches supraorbital + supratrochlear.V2 Maxillary(foramen rotundum -> infraorbital foramen): midface: lower eyelid, lateral nose, cheek, upper lip, upper teeth, palate; cutaneous branch is the infraorbital nerve.V3 Mandibular(foramen ovale -> mental foramen): lower face: lower lip, chin, lower teeth, anterior two-thirds of tongue (general sensation), plus motor to the muscles of mastication; cutaneous branch is the mental nerve.Highest-yield clinical points
 - The three foramina line up vertically: supraorbital notch/foramen (V1), infraorbital foramen (V2), mental foramen (V3) sit roughly along a vertical line at the mid-pupillary plane: a quick surface landmark and where you test sensation.
 - Infraorbital nerve (V2) hypesthesia is the classic sign of an orbital floor blow-out or ZMC fracture.
 - Mental/inferior alveolar nerve (V3) hypesthesia (numb-chin sign) localizes to a mandibular body/parasymphyseal fracture.

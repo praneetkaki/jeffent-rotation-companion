@@ -155,11 +155,7 @@ Clinical Relevance
 
 **Paranasal sinuses** (tags: Paranasal sinuses · Drainage pathways · Sinusitis)
 
-[figure: The four paranasal sinuses and where each one drains.]
-- Maxillary (largest): ostium sits high on the medial wall and drains into the middle meatus, a drainage-against-gravity design that makes maxillary sinusitis common.
-- Frontal: drains via the frontonasal duct into the middle meatus.
-- Ethmoid: anterior cells drain to the middle meatus, posterior cells to the superior meatus.
-- Sphenoid: drains into the sphenoethmoidal recess; lies close to the pituitary, optic nerve, and cavernous sinus, so sphenoid disease can have neuro-ophthalmic consequences.
+[figure: The four paranasal sinuses and where each one drains.]SinusDrainageMaxillary(largest): ostium sits high on the medial wall and drains into the middle meatus, a drainage-against-gravity design that makes maxillary sinusitis common.FrontalDrains via the frontonasal duct into the middle meatus.EthmoidAnterior cells drain to the middle meatus, posterior cells to the superior meatus.SphenoidDrains into the sphenoethmoidal recess; lies close to the pituitary, optic nerve, and cavernous sinus, so sphenoid disease can have neuro-ophthalmic consequences.
 
 **The neck as fascial layers and triangles** (tags: Fascial planes · Neck triangles · Neck mass)
 
@@ -198,10 +194,7 @@ ExitNervesCombined palsy suggestsJugular foramenIX, X, XILower-cranial-nerve pal
 **Facial nerve: intratemporal segments** (tags: Facial nerve segments · Bell's palsy · Ramsay Hunt)
 
 [figure: The labyrinthine, tympanic, and mastoid intratemporal segments of the facial nerve and the geniculate ganglion (Ramsay Hunt syndrome).]
-- Three intratemporal segments: labyrinthine, tympanic, and mastoid, meeting at the geniculate ganglion (between labyrinthine and tympanic).
-- Labyrinthine: narrowest and most vulnerable to swelling; the segment most often compressed in Bell's palsy.
-- Tympanic: runs along the medial middle-ear wall just above the oval window; at risk in cholesteatoma and middle-ear surgery.
-- Mastoid (vertical): descends to the stylomastoid foramen, giving off the nerve to stapedius and the chorda tympani.
+- Three intratemporal segments: labyrinthine, tympanic, and mastoid, meeting at the geniculate ganglion (between labyrinthine and tympanic).SegmentCourse and relevanceLabyrinthineNarrowest and most vulnerable to swelling; the segment most often compressed in Bell's palsy.TympanicRuns along the medial middle-ear wall just above the oval window; at risk in cholesteatoma and middle-ear surgery.Mastoid (vertical)Descends to the stylomastoid foramen, giving off the nerve to stapedius and the chorda tympani.
 - Ramsay Hunt syndrome (herpes zoster oticus): zoster reactivation at the geniculate ganglion; facial palsy with a vesicular ear-canal/pinna rash, usually more severe and slower to recover than Bell's palsy.
 
 **Branchial arch, pouch, and cleft embryology** (tags: Branchial arches · Pouches and clefts · Neck anomalies)
@@ -405,15 +398,9 @@ _Image source: Fascial Layers and Triangles of the Neck. Scholes & Ramakrishnan 
 - The airway question comes first, before any differential: is it patent, at risk, or failing right now?
 - Signs of impending obstruction: stridor, drooling or inability to handle secretions, tripod positioning, agitation or lethargy from hypoxia, voice change.
 - Securing or protecting the airway (positioning, urgent ENT/anesthesia, sometimes a surgical airway) always comes before definitive diagnosis.Stridor localizes the obstruction. Stridor is turbulent airflow through a narrowed airway, and its timing tells you the level:
-
-- Inspiratory stridor → supraglottic/glottic (above or at the cords): the extrathoracic airway collapses inward on inspiration (e.g. epiglottitis, laryngomalacia, a supraglottic mass).
-- Biphasic stridor → glottic/subglottic (fixed narrowing at or just below the cords): present in both phases (e.g. subglottic stenosis, croup, bilateral vocal fold paralysis).
-- Expiratory stridor/wheeze → tracheobronchial (intrathoracic): worse on expiration (e.g. tracheomalacia, a distal foreign body).Inspiratory stridor localizes above the cords, biphasic at or below the cords, expiratory below the thoracic inlet. Stridor is a red flag, not a diagnosis: never mistake it for asthmatic wheeze, and never send a stridulous patient for a test they must lie flat or be sedated for without airway backup.
+StridorLevelDetailInspiratory stridorSupraglottic/glotticAbove or at the cords: the extrathoracic airway collapses inward on inspiration (e.g. epiglottitis, laryngomalacia, a supraglottic mass).Biphasic stridorGlottic/subglotticFixed narrowing at or just below the cords: present in both phases (e.g. subglottic stenosis, croup, bilateral vocal fold paralysis).Expiratory stridor/wheezeTracheobronchialIntrathoracic: worse on expiration (e.g. tracheomalacia, a distal foreign body).Inspiratory stridor localizes above the cords, biphasic at or below the cords, expiratory below the thoracic inlet. Stridor is a red flag, not a diagnosis: never mistake it for asthmatic wheeze, and never send a stridulous patient for a test they must lie flat or be sedated for without airway backup.
 Voice/quality clues to the level:
-
-- Muffled "hot potato" voice → a supraglottic problem (epiglottitis, peritonsillar abscess); the airway is threatened but the cords still work.
-- Hoarse/breathy voice → a glottic problem (vocal fold pathology).
-- Aphonia plus respiratory distress → complete or near-complete glottic obstruction.The surgical-airway landmark and the CICO endpoint. Every triage pathway ends the same way: if the patient cannot be intubated and cannot be oxygenated (CICO), the rescue is a front-of-neck airway through the cricothyroid membrane (the soft depression between the thyroid cartilage above and the cricoid cartilage below).
+VoicePoints toMuffled "hot potato" voiceA supraglottic problem (epiglottitis, peritonsillar abscess); the airway is threatened but the cords still work.Hoarse/breathy voiceA glottic problem (vocal fold pathology).Aphonia plus respiratory distressComplete or near-complete glottic obstruction.The surgical-airway landmark and the CICO endpoint. Every triage pathway ends the same way: if the patient cannot be intubated and cannot be oxygenated (CICO), the rescue is a front-of-neck airway through the cricothyroid membrane (the soft depression between the thyroid cartilage above and the cricoid cartilage below).
 
 - Cricothyroid membrane location: superficial, midline, usually low in vascularity (small arteries may cross it), and it sits above the thyroid isthmus and the great vessels.
 - Finding it, the laryngeal handshake: stabilize the larynx between thumb and middle finger, walk down from the thyroid notch onto the cricoid, and the membrane is the gap the index finger falls into (tracing upward from the sternal notch improves accuracy when landmarks are hard to feel).
@@ -1845,11 +1832,7 @@ Bony anatomy (the basics)
 **Zygomaticomaxillary Complex (ZMC) Anatomy** (tags: Zygoma · Four-point articulation · ZMC fracture)
 
 [figure: Left zygomatic bone in situ and the bones it articulates with.]The zygoma is the main lateral buttress of the midface, forming the malar prominence and the lateral/inferior orbital walls; it's the second most common facial fracture after the nasal bones. Because it's a stout bone suspended between four articulations, force displaces the whole complex rather than fracturing it in isolation: why a 'tripod fracture' is better called a quadripod/ZMC fracture.
-Four articulations
-- Zygomaticofrontal (ZF) suture: lateral orbital rim, a palpable step-off.
-- Zygomaticomaxillary suture/infraorbital rim: carries the infraorbital nerve (V2).
-- Zygomaticotemporal suture: the zygomatic arch.
-- Zygomaticosphenoid suture: lateral orbital wall, deep in the orbit.Highest-yield clinical points
+Four articulationsArticulationWhere and why it mattersZygomaticofrontal (ZF) sutureLateral orbital rim, a palpable step-off.Zygomaticomaxillary suture/infraorbital rimCarries the infraorbital nerve (V2).Zygomaticotemporal sutureThe zygomatic arch.Zygomaticosphenoid sutureLateral orbital wall, deep in the orbit.Highest-yield clinical points
 - The zygomaticosphenoid suture is the key to reduction: alignment at the lateral orbital wall is the most reliable indicator of adequate 3-D reduction, because other sutures can look aligned while the complex is still rotated.
 - Classic clinical triad: malar (cheek) flattening, trismus (a depressed arch/body impinges on the coronoid process and temporalis), and infraorbital nerve hypesthesia (numb cheek, lateral nose, upper lip, upper teeth).
 - Orbital overlap: ZMC fractures commonly cause orbital-floor findings (enophthalmos, diplopia, possible globe injury); always do a visual acuity/globe check.
@@ -1878,10 +1861,7 @@ Highest-yield clinical points
 **Trigeminal Nerve (CN V) Anatomy** (tags: Trigeminal divisions · Facial sensation · Skull-base foramina)
 
 [figure: Trigeminal ganglion with the maxillary and mandibular branches.]CN V is the main sensory nerve of the face (and motor to the muscles of mastication via V3). It has three divisions, each exiting the skull through its own foramen and each supplying a horizontal band of the face: a sensory deficit in one band points directly to the injured region in facial trauma.
-Three divisions
-- V1 Ophthalmic (superior orbital fissure): forehead, upper eyelid, cornea, dorsum of nose; cutaneous branches supraorbital + supratrochlear.
-- V2 Maxillary (foramen rotundum -> infraorbital foramen): midface: lower eyelid, lateral nose, cheek, upper lip, upper teeth, palate; cutaneous branch is the infraorbital nerve.
-- V3 Mandibular (foramen ovale -> mental foramen): lower face: lower lip, chin, lower teeth, anterior two-thirds of tongue (general sensation), plus motor to the muscles of mastication; cutaneous branch is the mental nerve.Highest-yield clinical points
+Three divisionsDivisionSuppliesV1 Ophthalmic(superior orbital fissure): forehead, upper eyelid, cornea, dorsum of nose; cutaneous branches supraorbital + supratrochlear.V2 Maxillary(foramen rotundum -> infraorbital foramen): midface: lower eyelid, lateral nose, cheek, upper lip, upper teeth, palate; cutaneous branch is the infraorbital nerve.V3 Mandibular(foramen ovale -> mental foramen): lower face: lower lip, chin, lower teeth, anterior two-thirds of tongue (general sensation), plus motor to the muscles of mastication; cutaneous branch is the mental nerve.Highest-yield clinical points
 - The three foramina line up vertically: supraorbital notch/foramen (V1), infraorbital foramen (V2), mental foramen (V3) sit roughly along a vertical line at the mid-pupillary plane: a quick surface landmark and where you test sensation.
 - Infraorbital nerve (V2) hypesthesia is the classic sign of an orbital floor blow-out or ZMC fracture.
 - Mental/inferior alveolar nerve (V3) hypesthesia (numb-chin sign) localizes to a mandibular body/parasymphyseal fracture.
@@ -4112,10 +4092,7 @@ Teaching: Any persistent oral white or red patch in a smoker gets biopsied. Loca
 **Three subsites: supraglottis, glottis, subglottis** (tags: Laryngeal subsites · Glottic cancer · Cancer staging)
 
 [figure: Coronal division of the larynx into supraglottis, glottis, and subglottis, the basis for cancer staging and airway localization.]
-- The backbone of laryngeal cancer staging and of localizing airway pathology.
-- Supraglottis (epiglottis, false folds, ventricle): rich lymphatics, so cancers present later with neck nodes.
-- Glottis (true vocal folds): sparse lymphatics, so cancer causes hoarseness early and is often caught before it spreads.
-- Subglottis (begins about 1 cm below the free edge of the true folds and extends to the inferior border of the cricoid): the narrowest part of a child's airway and the site of subglottic stenosis.Clinical pearl: laryngeal cancer is strongly associated with tobacco and alcohol use. Because the glottis has sparse lymphatics, glottic cancers tend to present early with hoarseness and carry the best prognosis, while supraglottic and subglottic cancers, with richer lymphatic drainage or a more silent growth pattern, tend to present later and carry a worse prognosis.
+- The backbone of laryngeal cancer staging and of localizing airway pathology.SubsiteWhat to knowSupraglottis(epiglottis, false folds, ventricle): rich lymphatics, so cancers present later with neck nodes.Glottis(true vocal folds): sparse lymphatics, so cancer causes hoarseness early and is often caught before it spreads.Subglottis(begins about 1 cm below the free edge of the true folds and extends to the inferior border of the cricoid): the narrowest part of a child's airway and the site of subglottic stenosis.Clinical pearl: laryngeal cancer is strongly associated with tobacco and alcohol use. Because the glottis has sparse lymphatics, glottic cancers tend to present early with hoarseness and carry the best prognosis, while supraglottic and subglottic cancers, with richer lymphatic drainage or a more silent growth pattern, tend to present later and carry a worse prognosis.
 
 **Vocal fold layers** (tags: Cover-body model · Lamina propria layers · Reinke's space)
 
@@ -5215,22 +5192,14 @@ Clefts vs pouchesClefts (grooves)PouchesPosition and liningExternal, ectoderm (s
 **Pouch derivatives** (tags: Pouch derivatives · Glands · Spaces)
 
 The pouches are endodermal and become glands and spaces (thymus, parathyroids, middle ear, tonsil), contrasting with clefts (their external counterpart), which mostly disappear.
-
-- Pouch 1 -> middle ear cavity + Eustachian tube (also contributes to the tympanic membrane).
-- Pouch 2 -> palatine tonsil (crypts/surface epithelium).
-- Pouch 3 -> inferior parathyroids + thymus.
-- Pouch 4 -> superior parathyroids (+ ultimobranchial body -> C cells).Parathyroid Origin and Descent: inferior parathyroids arise from pouch 3, superior parathyroids from pouch 4, an inversion of the expected numeric order because pouch 3 also carries the thymus, dragging its parathyroids inferiorly past the pouch-4 pair as the thymus descends. This is also why an ectopic inferior parathyroid can end up in the mediastinum with the thymus.
+PouchBecomesPouch 1Middle ear cavity + Eustachian tube (also contributes to the tympanic membrane).Pouch 2Palatine tonsil (crypts/surface epithelium).Pouch 3Inferior parathyroids + thymus.Pouch 4Superior parathyroids (+ ultimobranchial body -> C cells).Parathyroid Origin and Descent: inferior parathyroids arise from pouch 3, superior parathyroids from pouch 4, an inversion of the expected numeric order because pouch 3 also carries the thymus, dragging its parathyroids inferiorly past the pouch-4 pair as the thymus descends. This is also why an ectopic inferior parathyroid can end up in the mediastinum with the thymus.
 DiGeorge syndrome (22q11.2) is failure of pouches 3 and 4, producing absent thymus (T-cell immunodeficiency) and absent parathyroids (hypocalcemia).
 
 **Waldeyer's ring** (tags: Adenoids · Palatine tonsils · Lymphoid ring)
 
 A ring of mucosa-associated lymphoid tissue (MALT) encircling the opening of the oral and nasal cavities into the pharynx, first described by Wilhelm von Waldeyer. It is the body's first-line immune "gatekeeper" at the crossroads of the respiratory and alimentary tracts, sampling inhaled and ingested antigens.
 The four components, superior to inferior:
-
-- Pharyngeal tonsil (adenoids): single, midline, in the roof/posterior wall of the nasopharynx. Not seen on routine oral exam (needs mirror/endoscopy).
-- Tubal tonsils: paired, at the torus tubarius around each Eustachian tube opening. The component students most often forget, and the anatomic link between adenoid disease and middle-ear effusion.
-- Palatine tonsils: paired, in the tonsillar fossa between the palatoglossal (anterior) and palatopharyngeal (posterior) arches. These are "the tonsils" seen on oral exam and graded on the Brodsky scale (0-4+, where 4+ = "kissing" tonsils).
-- Lingual tonsil: at the base of the tongue.Superior to inferior: adenoid (roof) -> tubal (around the tubes) -> palatine (visible on oral exam) -> lingual (tongue base).
+TonsilWhere and whatPharyngeal tonsil (adenoids)Single, midline, in the roof/posterior wall of the nasopharynx. Not seen on routine oral exam (needs mirror/endoscopy).Tubal tonsilsPaired, at the torus tubarius around each Eustachian tube opening. The component students most often forget, and the anatomic link between adenoid disease and middle-ear effusion.Palatine tonsilsPaired, in the tonsillar fossa between the palatoglossal (anterior) and palatopharyngeal (posterior) arches. These are "the tonsils" seen on oral exam and graded on the Brodsky scale (0-4+, where 4+ = "kissing" tonsils).Lingual tonsilAt the base of the tongue.Superior to inferior: adenoid (roof) -> tubal (around the tubes) -> palatine (visible on oral exam) -> lingual (tongue base).
 Immunologically: lymphoid tissue with germinal centers activating B cells against nasally/orally encountered pathogens, sampled through deep epithelial crypts (the palatine tonsil has 10-30 branched crypts, massively expanding surface area but also trapping debris and becoming an infection reservoir). Unlike lymph nodes, tonsils have no afferent lymphatics: antigen reaches them directly across the epithelium.
 [figure: Describes the ring of lymphoid tissue (adenoids, tubal tonsils, palatine tonsils, lingual tonsil) guarding the aerodigestive entrance.]
 
@@ -6698,16 +6667,12 @@ Each brief is a two-minute pre-scrub read: the indication, the key steps, the da
 
 **The paranasal sinuses: drainage & danger zones** (tags: Sinus drainage · Orbital danger zone · Cavernous sinus)
 
-[figure: Drainage pathways of frontal/maxillary/ethmoid/sphenoid sinuses and the adjacent danger zones (orbit, skull base, cavernous sinus).]
-- Frontal: drains via the frontal recess into the middle meatus; borders the anterior cranial fossa.
-- Maxillary: largest sinus; ostium sits high on its medial wall (gravity-independent drainage). Floor relates to molar/premolar roots (odontogenic sinusitis).
-- Ethmoid: anterior cells → middle meatus, posterior cells → superior meatus; separated from the orbit by the paper-thin lamina papyracea, which is the route for orbital complications.
-- Sphenoid: drains via the sphenoethmoidal recess; borders the optic nerve, carotid artery, cavernous sinus, and pituitary, making it the highest-stakes sinus surgically.
+[figure: Drainage pathways of frontal/maxillary/ethmoid/sphenoid sinuses and the adjacent danger zones (orbit, skull base, cavernous sinus).]SinusDrains toBordersFrontalMiddle meatus, via the frontal recessAnterior cranial fossaMaxillary (largest)Middle meatus; ostium high on the medial wall (gravity-independent)Molar and premolar roots at the floor (odontogenic sinusitis)EthmoidAnterior cells: middle meatus. Posterior cells: superior meatusOrbit, across the paper-thin lamina papyracea: the route for orbital complicationsSphenoidSphenoethmoidal recessOptic nerve, carotid artery, cavernous sinus, pituitary: highest-stakes sinus surgically
 
 **Blood supply of the nose** (tags: Kiesselbach's plexus · Anterior epistaxis · Sphenopalatine (posterior))
 
 [figure: Little's area/Kiesselbach's plexus vascular convergence and anterior vs posterior epistaxis sources.]
-- Little's area (Kiesselbach's plexus) on the anterior septum is where four vessels converge: anterior ethmoidal (internal carotid to ophthalmic), sphenopalatine and greater palatine (external carotid to maxillary), and superior labial (external carotid to facial).
+- Little's area (Kiesselbach's plexus) on the anterior septum is where the four vessels below converge.ArteryCarotid systemParent vesselAnterior ethmoidalInternalOphthalmicSphenopalatineExternalMaxillaryGreater palatineExternalMaxillarySuperior labialExternalFacial
 - About 80-90% of nosebleeds are anterior, from this plexus.
 - Posterior bleeds (about 10-20%) come from terminal branches of the sphenopalatine artery: heavier, harder to see, and more likely in older or anticoagulated patients.
 
@@ -7206,18 +7171,14 @@ Caveats: inter-examiner agreement is imperfect (the tongue and palate are mobile
 
 - Pure motor nerve: CN XII supplies all intrinsic tongue muscles and all extrinsic tongue muscles except the palatoglossus, which is innervated by the vagus (CN X) via the pharyngeal plexus.Palatoglossus is named as a tongue muscle but functions as a palate muscle.
 Protrusors vs. retractors (the key functional split):
-
-- Protrusors (push the tongue out, open the airway) = genioglossus (the main one), plus intrinsic protrusive fibers.
-- Retractors (pull the tongue back) = hyoglossus and styloglossus.Genioglossus protrudes the tongue; hyoglossus and styloglossus retract it. This functional split is the anatomic basis for stimulator targeting.
+GroupMusclesProtrusors(push the tongue out, open the airway) = genioglossus (the main one), plus intrinsic protrusive fibers.Retractors(pull the tongue back) = hyoglossus and styloglossus.Genioglossus protrudes the tongue; hyoglossus and styloglossus retract it. This functional split is the anatomic basis for stimulator targeting.
 The genioglossus is the airway's main dilator: it contracts with each inspiration to pull the tongue base forward and keep the retrolingual airway open. Tone normally drops at sleep onset; in OSA, too little genioglossus activity lets the tongue fall back and obstruct.
 Five-segment course (medulla -> tongue): medullary -> cisternal -> skull-base (hypoglossal canal in the occipital bone) -> carotid space -> sublingual. Extracranially it descends near the internal carotid/internal jugular, loops forward below the mandible, crosses the external carotid and lingual arteries, and enters the tongue at the anterior border of hyoglossus.
 Clinical point: this long, exposed course is why CN XII palsy has so many causes: skull-base tumor, carotid dissection, carotid endarterectomy injury, neck surgery/trauma.
 C1/ansa cervicalis hitchhikers: in the neck the nerve carries along C1 fibers that peel off to supply geniohyoid and thyrohyoid, and, via the ansa cervicalis, the infrahyoid strap muscles. These aren't "true" CN XII fibers: they just travel with it.
 The lesion sign: a unilateral CN XII lesion makes the protruded tongue deviate toward the weak (lesion) side: the intact genioglossus on the normal side pushes the tongue across. Chronic lesions show ipsilateral atrophy and fasciculations.
 Inclusion vs. Exclusion Branches: Cuff Placement: CN XII is a pure motor nerve. Distal to its main trunk it divides into a medial division and a lateral division, which do opposite things to the tongue.
-
-- Medial branches -> protrusors (genioglossus, plus intrinsic protrusive muscles). Stimulating these protrudes and stiffens the tongue, opening the retrolingual airway. These are the 'inclusion' branches: the stimulation cuff is placed to capture them.
-- Lateral branches -> retractors (hyoglossus, styloglossus). Stimulating these retracts the tongue (counterproductive), so they are the 'exclusion' branches: deliberately kept out of the cuff.Optimal outcomes depend on selectively driving the medial (protrusor) fibers while avoiding the lateral (retractor) fibers. Intraoperative nerve integrity monitoring (EMG) confirms genioglossus (protrusion) activation without hyoglossus/styloglossus (retraction) before the cuff is secured. Bipolar (not monopolar) cautery is used near the device to avoid damage.
+BranchesActionDetailMedial branchesProtrusorsGenioglossus, plus intrinsic protrusive muscles. Stimulating these protrudes and stiffens the tongue, opening the retrolingual airway. These are the 'inclusion' branches: the stimulation cuff is placed to capture them.Lateral branchesRetractorsHyoglossus, styloglossus. Stimulating these retracts the tongue (counterproductive), so they are the 'exclusion' branches: deliberately kept out of the cuff.Optimal outcomes depend on selectively driving the medial (protrusor) fibers while avoiding the lateral (retractor) fibers. Intraoperative nerve integrity monitoring (EMG) confirms genioglossus (protrusion) activation without hyoglossus/styloglossus (retraction) before the cuff is secured. Bipolar (not monopolar) cautery is used near the device to avoid damage.
 
 **How CPAP works** (tags: Pneumatic splinting · CPAP · Surgical adjunct)
 
@@ -7225,10 +7186,7 @@ Inclusion vs. Exclusion Branches: Cuff Placement: CN XII is a pure motor nerve. 
 Because pressure props the airway from the inside, it works at every level of collapse simultaneously (nasopharynx, retropalatal, retroglossal) regardless of where the primary obstruction sits. That's why CPAP is first-line when treatment is indicated (symptomatic OSA at any severity, or asymptomatic OSA with AHI of 15 or more) and can start before the exact collapse site is known, unlike surgery, which must target a specific level.
 It treats the obstruction, it does not cure it: benefits (resolved apneas, better oxygenation, less daytime sleepiness, lower blood pressure) last only as long as the device is used nightly. Stopping therapy returns the airway to baseline collapsibility.
 Pressure delivery modes:
-
-- CPAP: one fixed pressure held constant through inspiration and expiration, the standard workhorse.
-- APAP (auto-titrating): the device senses flow limitation/snoring and adjusts pressure breath-to-breath within a set range; useful when a single fixed pressure is poorly tolerated or the pressure requirement varies.
-- BiPAP (bilevel): separate higher inspiratory and lower expiratory pressures; reserved for high pressure requirements, CPAP intolerance, or a coexisting hypoventilation/CO2-retention problem (obesity hypoventilation, neuromuscular disease, overlap syndrome), not routine OSA.Adherence: the number that defines "CPAP failure": CPAP only works if worn. The widely used (CMS/insurer) adherence definition is &ge;4 hours/night on &ge;70% of nights over a 30-day period.
+ModeHow it delivers pressureCPAPOne fixed pressure held constant through inspiration and expiration, the standard workhorse.APAP (auto-titrating)The device senses flow limitation/snoring and adjusts pressure breath-to-breath within a set range; useful when a single fixed pressure is poorly tolerated or the pressure requirement varies.BiPAP (bilevel)Separate higher inspiratory and lower expiratory pressures; reserved for high pressure requirements, CPAP intolerance, or a coexisting hypoventilation/CO2-retention problem (obesity hypoventilation, neuromuscular disease, overlap syndrome), not routine OSA.Adherence: the number that defines "CPAP failure": CPAP only works if worn. The widely used (CMS/insurer) adherence definition is &ge;4 hours/night on &ge;70% of nights over a 30-day period.
 Surgery is second-line: discuss referral for patients who are intolerant of or unwilling to use PAP, or whose adherence stays inadequate despite troubleshooting. "CPAP failure" means tried-and-couldn't-tolerate or inadequate response despite use.
 CPAP Intolerance and the ENT Role: roughly a third to half of patients struggle to adhere. Common reasons include mask discomfort/leak, claustrophobia, aerophagia (swallowed air), and pressure intolerance.
 The ENT-relevant reason is nasal obstruction (septal deviation, turbinate hypertrophy, polyps, valve collapse), which raises nasal resistance and makes delivered pressure uncomfortable or ineffective. This is why ENT evaluation of the nasal airway is key to salvaging a struggling CPAP user.
@@ -7390,9 +7348,7 @@ Three components (unilateral device):
 - Sensing lead: placed between the intercostal muscles to detect the respiratory cycle.
 - Implantable pulse generator: placed in an infraclavicular pocket, like a pacemaker.The generator reads inspiration from the sensing lead and delivers a stimulus phase-locked to inspiration, protruding the tongue exactly when the airway is most collapsible.
 Inclusion vs. exclusion branches: why cuff placement is everything: CN XII is pure motor, and distal to its trunk it splits into a medial division and lateral division that do opposite things.
-
-- Medial branches -> protrusors (genioglossus &plusmn; intrinsic protrusive fibers). Stimulating these protrudes/stiffens the tongue -> opens the retrolingual airway. These are the 'inclusion' branches, captured inside the cuff.
-- Lateral branches -> retractors (hyoglossus, styloglossus). Stimulating these retracts the tongue (counterproductive); these are the 'exclusion' branches, deliberately kept out of the cuff.Practical operative points: intraoperative EMG/nerve integrity monitoring confirms genioglossus (protrusion) activation without hyoglossus/styloglossus (retraction) before the cuff is secured: the surgeon looks for the tongue to protrude, not retract. Bipolar (not monopolar) cautery is used near the device to avoid damaging it.
+BranchesActionDetailMedial branchesProtrusorsGenioglossus &plusmn; intrinsic protrusive fibers. Stimulating these protrudes/stiffens the tongue -> opens the retrolingual airway. These are the 'inclusion' branches, captured inside the cuff.Lateral branchesRetractorsHyoglossus, styloglossus. Stimulating these retracts the tongue (counterproductive); these are the 'exclusion' branches, deliberately kept out of the cuff.Practical operative points: intraoperative EMG/nerve integrity monitoring confirms genioglossus (protrusion) activation without hyoglossus/styloglossus (retraction) before the cuff is secured: the surgeon looks for the tongue to protrude, not retract. Bipolar (not monopolar) cautery is used near the device to avoid damaging it.
 Indications and contraindications (FDA, unilateral device)
 CriterionCandidateExcludePatientAdult (&ge;18y) with moderate-to-severe OSA who has failed or cannot tolerate CPAPAHIIn the approved range (originally 15-65, upper limit since expanded: confirm current device labeling)Above current thresholdBMIBelow threshold (originally &le;32, many payers and labels now allow <35, up to <40 in updated criteria: verify against current guidance)Above current thresholdCentral / mixed apneas<25%&ge;25%DISENo complete concentric collapse at the palate (the make-or-break selection step)Complete concentric collapse of the velum/palate, the single most important exclusion: too circumferential for tongue protrusion to overcomeLung diseaseSevere obstructive or restrictive lung diseaseNeurologicConditions limiting upper-airway or tongue control, or prior surgery that does soPregnancyPregnancy or planned pregnancyDevice useInability to operate the device, or need for incompatible MRIDISE Findings and HGNS Candidacy: tongue-base/retrolingual (anteroposterior) collapse responds well to hypoglossal nerve stimulation; complete concentric palatal collapse does not, so every candidate undergoes drug-induced sleep endoscopy first.
 Unilateral vs. bilateral HGNS:

@@ -1460,7 +1460,7 @@
       '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + esc(trackColor || "rgba(255,255,255,.16)") + '" stroke-width="' + stroke + '"></circle>' +
       '<circle class="mastery-ring-fill" cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + esc(color) + '" stroke-width="' + stroke + '" stroke-linecap="round" ' +
         'stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + fromOffset.toFixed(1) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')" data-target-offset="' + offset.toFixed(1) + '"></circle>' +
-      (showLabel ? '<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="11" fill="' + esc(textColor || "#fff") + '" font-family="JetBrains Mono, monospace">' + Math.round(pct) + '</text>' : '') +
+      (showLabel ? '<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="11" fill="' + esc(textColor || "#fff") + '" font-family="Source Serif 4, Georgia, serif">' + Math.round(pct) + '</text>' : '') +
     '</svg>';
   }
   /* Animates a masteryRing()'s stroke from empty to its target percentage --
@@ -2048,7 +2048,7 @@
       var category = t.category || "subspecialty";
       var chipLabel = category === "core" ? "core" : category === "atlas" ? "tool" : "specialty";
       var chip = disabled ? '<span class="chip">coming soon</span>' : '<span class="chip">' + chipLabel + '</span>';
-      var meta = disabled ? 'No modules yet' : (mods.length + ' module' + (mods.length === 1 ? '' : 's') + ' · ' + contentCountLabel(mods, cardCount));
+      var meta = disabled ? 'No modules yet' : contentCountLabel(mods, cardCount);
       var tileStyle = t.color ? ' style="--track-color:' + t.color + '"' : "";
       var tile = h(
         '<button class="tile" type="button" data-category="' + category + '"' + tileStyle + (disabled ? ' disabled aria-disabled="true"' : '') + '>' +
@@ -2909,9 +2909,8 @@
       }, false, notes[topic.index].tagline);
       enhanceLessonBody(built.main, notes[topic.index]);
       if (notes[topic.index].tool) appendToolBox(built.main, notes[topic.index].tool);
-      appendRelatedCardsCta(built.main, mod, noteTitle, topic, notes[topic.index]);
       appendRelatedCases(built.main, mod, notes[topic.index]);
-      appendLearnedBar(built.main, mod, pane, topic);
+      appendLessonActions(built.main, mod, topic, noteTitle, notes[topic.index]);
       appendNextLessonNav(built.main, mod, pane, notes, diagrams, topic);
       groupLessonFoot(built.main);
       linkGlossaryTerms(built.main);
@@ -2929,8 +2928,7 @@
         dgPanel.classList.add("anatomy-detail-body");
         return dgPanel;
       }, true, diagrams[topic.index].tagline);
-      appendRelatedCardsCta(built2.main, mod, dgTitle, topic);
-      appendLearnedBar(built2.main, mod, pane, topic);
+      appendLessonActions(built2.main, mod, topic, dgTitle, diagrams[topic.index]);
       appendNextLessonNav(built2.main, mod, pane, notes, diagrams, topic);
       groupLessonFoot(built2.main);
       linkGlossaryTerms(built2.main);
@@ -3004,6 +3002,7 @@
         var btn = h(
           '<button type="button" class="lesson-nav-item' + (isActive ? ' active' : '') + (isLessonLearned(mod.id, item) ? ' learned' : '') + '"' + (isActive ? ' aria-current="page"' : '') + '>' +
             '<span class="lesson-nav-dot"></span><span class="lesson-nav-item-title">' + esc(item.title) + '</span>' +
+            (item.kind === "note" && notes[item.index] ? '<span class="lesson-nav-time">' + noteMinutes(notes[item.index].html) + ' min</span>' : '') +
           '</button>'
         );
         if (!isActive) {
@@ -3039,11 +3038,6 @@
     var hasFigure = !!bodyEl.querySelector(".note-fig");
 
     var heroActions = h('<div class="lesson-hero-actions"></div>');
-    heroActions.appendChild(bookmarkButton({
-      id: mod.id + "::anatomy::" + topic.kind + topic.index,
-      title: title, moduleId: mod.id, moduleTitle: mod.title, tab: "anatomy",
-      snippet: briefText.slice(0, 220)
-    }));
     if (briefText) heroActions.appendChild(audioBriefButton(function () { return briefText; }, title));
     if (hasFigure) {
       var splitBtn = h('<button type="button" class="lesson-split-btn" data-tip="Split view" aria-pressed="false" aria-label="Toggle split view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg></button>');
@@ -3237,23 +3231,94 @@
     box.querySelector("b").style.width = (all ? done / all * 100 : 0) + "%";
   }
 
-  function appendLearnedBar(main, mod, pane, topic) {
+  /* One quiet row of actions under a lesson. */
+  var ACTION_ICONS = {
+    check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    cards: '<rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 4h11a2 2 0 0 1 2 2v11"/>',
+    save: '<path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/>',
+    file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>'
+  };
+  function actionIcon(name) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ACTION_ICONS[name] + '</svg>';
+  }
+  function actionButton(icon, label) {
+    return h('<button type="button" class="act-btn">' + actionIcon(icon) + '<span>' + esc(label) + '</span></button>');
+  }
+  function downloadCardsCsv(mod, cards, title) {
+    function cell(html) { return '"' + stripHtml(html).replace(/\s+/g, " ").replace(/"/g, '""') + '"'; }
+    var rows = cards.map(function (c) {
+      var owner = cardOwnerId(c, mod.id);
+      return cell(effectiveFront(owner, c)) + "," + cell(effectiveBack(owner, c));
+    });
+    var url = URL.createObjectURL(new Blob(["﻿" + rows.join("\r\n")], { type: "text/csv;charset=utf-8" }));
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = (String(title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "lesson") + "-flashcards.csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+  function appendLessonActions(main, mod, topic, title, data) {
     var item = { kind: topic.kind, index: topic.index };
+    var cards = topic.kind === "note" && data && data.topics && data.topics.length ? cardsForNote(mod, data) : [];
+    if (!cards.length) cards = relatedCardsForTopic(title);
+    var bar = h('<div class="lesson-actions" role="group" aria-label="Lesson actions"></div>');
+
     var on = isLessonLearned(mod.id, item);
-    var bar = h('<div class="lesson-learned"><button type="button" class="lesson-learned-btn" aria-pressed="' + on + '">' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>' +
-      '<span>' + (on ? "Learned" : "Mark as learned") + '</span></button></div>');
-    var btn = bar.querySelector(".lesson-learned-btn");
-    btn.addEventListener("click", function () {
-      var now = btn.getAttribute("aria-pressed") !== "true";
+    var learned = actionButton("check", on ? "Learned" : "Mark learned");
+    learned.setAttribute("aria-pressed", on ? "true" : "false");
+    learned.addEventListener("click", function () {
+      var now = learned.getAttribute("aria-pressed") !== "true";
       setLessonLearned(mod.id, item, now);
-      btn.setAttribute("aria-pressed", now ? "true" : "false");
-      btn.querySelector("span").textContent = now ? "Learned" : "Mark as learned";
-      if (now) { btn.classList.remove("just-done"); void btn.offsetWidth; btn.classList.add("just-done"); }
-      var navItems = document.querySelectorAll(".lesson-nav-item.active");
-      [].forEach.call(navItems, function (n) { n.classList.toggle("learned", now); });
+      learned.setAttribute("aria-pressed", now ? "true" : "false");
+      learned.querySelector("span").textContent = now ? "Learned" : "Mark learned";
+      [].forEach.call(document.querySelectorAll(".lesson-nav-item.active"), function (n) { n.classList.toggle("learned", now); });
       [].forEach.call(document.querySelectorAll(".lesson-nav"), paintLessonProgress);
     });
+    bar.appendChild(learned);
+
+    var mark = bookmarkButton({
+      id: mod.id + "::anatomy::" + topic.kind + topic.index,
+      title: title, moduleId: mod.id, moduleTitle: mod.title, tab: "anatomy",
+      snippet: stripHtml((data && (data.html || data.note)) || "").slice(0, 220)
+    });
+    mark.classList.add("act-btn");
+    mark.removeAttribute("data-tip");
+    mark.appendChild(h('<span class="bm-off">Bookmark</span>'));
+    mark.appendChild(h('<span class="bm-on">Bookmarked</span>'));
+    mark.removeAttribute("aria-label");
+    mark.addEventListener("click", function () { mark.removeAttribute("data-tip"); mark.removeAttribute("aria-label"); });
+    bar.appendChild(mark);
+
+    if (cards.length) {
+      var study = actionButton("cards", cards.length + " flashcard" + (cards.length === 1 ? "" : "s"));
+      study.addEventListener("click", function () { startAnatomyTopicSession(mod, cards, title, topic); });
+      bar.appendChild(study);
+    }
+
+    var wrap = h('<div class="act-save"></div>');
+    var save = actionButton("save", "Save as file");
+    var menu = h('<div class="act-menu" hidden></div>');
+    var pdf = actionButton("file", "PDF of this lesson");
+    pdf.addEventListener("click", function () { menu.hidden = true; save.setAttribute("aria-expanded", "false"); window.print(); });
+    menu.appendChild(pdf);
+    if (cards.length) {
+      var csv = actionButton("file", "CSV of flashcards");
+      csv.addEventListener("click", function () { menu.hidden = true; save.setAttribute("aria-expanded", "false"); downloadCardsCsv(mod, cards, title); });
+      menu.appendChild(csv);
+    }
+    save.setAttribute("aria-expanded", "false");
+    save.addEventListener("click", function () {
+      menu.hidden = !menu.hidden;
+      save.setAttribute("aria-expanded", menu.hidden ? "false" : "true");
+    });
+    wrap.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !menu.hidden) { e.stopPropagation(); menu.hidden = true; save.setAttribute("aria-expanded", "false"); save.focus(); }
+    });
+    wrap.addEventListener("focusout", function (e) {
+      if (e.relatedTarget && !wrap.contains(e.relatedTarget)) { menu.hidden = true; save.setAttribute("aria-expanded", "false"); }
+    });
+    wrap.appendChild(save); wrap.appendChild(menu);
+    bar.appendChild(wrap);
     main.appendChild(bar);
   }
 
@@ -3281,18 +3346,18 @@
     main.appendChild(btn);
   }
 
-  /* One closing card for a lesson: practice, then learned + next. On wide
-     screens the key points and practice sit in a right column instead. */
+  /* One closing card for a lesson: actions, then next. On wide screens the
+     actions and key points sit in a right column instead. */
   function groupLessonFoot(main) {
     if (window.matchMedia("(min-width: 1200px)").matches) {
-      var extras = main.querySelectorAll(".lesson-keypoints, :scope > .topic-study-cta");
+      var extras = main.querySelectorAll(":scope > .lesson-actions, .lesson-keypoints");
       if (extras.length) {
-        var side = h('<aside class="lesson-side" aria-label="Key points and practice"></aside>');
+        var side = h('<aside class="lesson-side" aria-label="Lesson actions and key points"></aside>');
         [].forEach.call(extras, function (n) { side.appendChild(n); });
         main.parentNode.appendChild(side);
       }
     }
-    var parts = main.querySelectorAll(":scope > .topic-study-cta, :scope > .lesson-learned, :scope > .lesson-next");
+    var parts = main.querySelectorAll(":scope > .lesson-actions, :scope > .lesson-next");
     if (!parts.length) return;
     var foot = h('<div class="lesson-foot"></div>');
     [].forEach.call(parts, function (n) { foot.appendChild(n); });
@@ -3332,59 +3397,6 @@
       if (hit) res.push(c);
     });
     return res;
-  }
-
-  /* "Test yourself" banner: a gradient-bordered card with a one-click
-   * "Quick reveal" mini flashcard (the first related card, answerable right
-   * here without leaving the page) plus a prominent CTA into the full
-   * related-cards study session. */
-  function appendRelatedCardsCta(wrap, mod, title, topicRef, note) {
-    var fromNote = note && note.topics && note.topics.length ? cardsForNote(mod, note) : [];
-    var related = fromNote.length ? fromNote : relatedCardsForTopic(title);
-    if (!related.length) return;
-    var samples = related.slice(0, fromNote.length ? 3 : 1);
-    var n = related.length;
-    var sub = fromNote.length
-      ? n + ' flashcard' + (n === 1 ? '' : 's') + ' on this note\u2019s topic'
-      : n + ' flashcard' + (n === 1 ? '' : 's') + ' touching on this topic, from across the app';
-    var cta = h(
-      '<div class="topic-study-cta">' +
-        '<div class="tsc-head">' +
-          '<span class="tsc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8Z"/></svg></span>' +
-          '<div class="tsc-head-copy"><div class="n">Test yourself</div><div class="cta-sub">' + sub + '</div></div>' +
-        '</div>' +
-        '<div class="tsc-quicks"></div>' +
-        '<button type="button" class="btn tsc-launch">Launch ' + n + ' Flashcard' + (n === 1 ? '' : 's') + ' &rarr;</button>' +
-      '</div>'
-    );
-    var quicks = cta.querySelector(".tsc-quicks");
-    samples.forEach(function (sample) {
-      var owner = cardOwnerId(sample, mod.id);
-      var quick = h(
-        '<div class="tsc-quick">' +
-          '<div class="tsc-quick-label mono">Quick reveal</div>' +
-          '<div class="tsc-quick-front">' + effectiveFront(owner, sample) + '</div>' +
-          '<div class="tsc-quick-back hidden">' + effectiveBack(owner, sample) + '</div>' +
-          '<button type="button" class="tsc-reveal-btn">Reveal answer</button>' +
-        '</div>'
-      );
-      var back = quick.querySelector(".tsc-quick-back"), revealBtn = quick.querySelector(".tsc-reveal-btn");
-      revealBtn.addEventListener("click", function () {
-        var sp = splitCloze(effectiveFront(owner, sample), effectiveBack(owner, sample));
-        if (sp) {
-          quick.querySelector(".tsc-quick-front").innerHTML = sp.front;
-          back.innerHTML = sp.extras;
-          if (sp.extras) back.classList.remove("hidden");
-        } else back.classList.remove("hidden");
-        quick.classList.add("revealed"); revealBtn.remove();
-      });
-      quicks.appendChild(quick);
-    });
-    cta.querySelector(".tsc-launch").addEventListener("click", function () {
-      startAnatomyTopicSession(mod, related, title, topicRef);
-    });
-    wrap.appendChild(cta);
-    linkGlossaryTerms(quicks);
   }
 
   /* Cases that share this note's topic, so a note is never a dead end. */
@@ -6209,7 +6221,7 @@
       });
       /* Keep the on-page bookmark button's visual state in sync -- it was
        * built (and its "saved" look decided) before this shortcut ran. */
-      var onPageBtn = document.querySelector(".lesson-hero-actions .pearl-bookmark-btn");
+      var onPageBtn = document.querySelector(".lesson-actions .pearl-bookmark-btn");
       if (onPageBtn) {
         onPageBtn.classList.toggle("saved", nowSaved);
         onPageBtn.setAttribute("aria-pressed", nowSaved ? "true" : "false");

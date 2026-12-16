@@ -45,22 +45,14 @@ Clefts vs pouchesClefts (grooves)PouchesPosition and liningExternal, ectoderm (s
 **Pouch derivatives** (tags: Pouch derivatives · Glands · Spaces)
 
 The pouches are endodermal and become glands and spaces (thymus, parathyroids, middle ear, tonsil), contrasting with clefts (their external counterpart), which mostly disappear.
-
-- Pouch 1 -> middle ear cavity + Eustachian tube (also contributes to the tympanic membrane).
-- Pouch 2 -> palatine tonsil (crypts/surface epithelium).
-- Pouch 3 -> inferior parathyroids + thymus.
-- Pouch 4 -> superior parathyroids (+ ultimobranchial body -> C cells).Parathyroid Origin and Descent: inferior parathyroids arise from pouch 3, superior parathyroids from pouch 4, an inversion of the expected numeric order because pouch 3 also carries the thymus, dragging its parathyroids inferiorly past the pouch-4 pair as the thymus descends. This is also why an ectopic inferior parathyroid can end up in the mediastinum with the thymus.
+PouchBecomesPouch 1Middle ear cavity + Eustachian tube (also contributes to the tympanic membrane).Pouch 2Palatine tonsil (crypts/surface epithelium).Pouch 3Inferior parathyroids + thymus.Pouch 4Superior parathyroids (+ ultimobranchial body -> C cells).Parathyroid Origin and Descent: inferior parathyroids arise from pouch 3, superior parathyroids from pouch 4, an inversion of the expected numeric order because pouch 3 also carries the thymus, dragging its parathyroids inferiorly past the pouch-4 pair as the thymus descends. This is also why an ectopic inferior parathyroid can end up in the mediastinum with the thymus.
 DiGeorge syndrome (22q11.2) is failure of pouches 3 and 4, producing absent thymus (T-cell immunodeficiency) and absent parathyroids (hypocalcemia).
 
 **Waldeyer's ring** (tags: Adenoids · Palatine tonsils · Lymphoid ring)
 
 A ring of mucosa-associated lymphoid tissue (MALT) encircling the opening of the oral and nasal cavities into the pharynx, first described by Wilhelm von Waldeyer. It is the body's first-line immune "gatekeeper" at the crossroads of the respiratory and alimentary tracts, sampling inhaled and ingested antigens.
 The four components, superior to inferior:
-
-- Pharyngeal tonsil (adenoids): single, midline, in the roof/posterior wall of the nasopharynx. Not seen on routine oral exam (needs mirror/endoscopy).
-- Tubal tonsils: paired, at the torus tubarius around each Eustachian tube opening. The component students most often forget, and the anatomic link between adenoid disease and middle-ear effusion.
-- Palatine tonsils: paired, in the tonsillar fossa between the palatoglossal (anterior) and palatopharyngeal (posterior) arches. These are "the tonsils" seen on oral exam and graded on the Brodsky scale (0-4+, where 4+ = "kissing" tonsils).
-- Lingual tonsil: at the base of the tongue.Superior to inferior: adenoid (roof) -> tubal (around the tubes) -> palatine (visible on oral exam) -> lingual (tongue base).
+TonsilWhere and whatPharyngeal tonsil (adenoids)Single, midline, in the roof/posterior wall of the nasopharynx. Not seen on routine oral exam (needs mirror/endoscopy).Tubal tonsilsPaired, at the torus tubarius around each Eustachian tube opening. The component students most often forget, and the anatomic link between adenoid disease and middle-ear effusion.Palatine tonsilsPaired, in the tonsillar fossa between the palatoglossal (anterior) and palatopharyngeal (posterior) arches. These are "the tonsils" seen on oral exam and graded on the Brodsky scale (0-4+, where 4+ = "kissing" tonsils).Lingual tonsilAt the base of the tongue.Superior to inferior: adenoid (roof) -> tubal (around the tubes) -> palatine (visible on oral exam) -> lingual (tongue base).
 Immunologically: lymphoid tissue with germinal centers activating B cells against nasally/orally encountered pathogens, sampled through deep epithelial crypts (the palatine tonsil has 10-30 branched crypts, massively expanding surface area but also trapping debris and becoming an infection reservoir). Unlike lymph nodes, tonsils have no afferent lymphatics: antigen reaches them directly across the epithelium.
 [figure: Describes the ring of lymphoid tissue (adenoids, tubal tonsils, palatine tonsils, lingual tonsil) guarding the aerodigestive entrance.]
 
