@@ -345,6 +345,9 @@
       b.addEventListener("click", function () { jumpToRecent(r); });
       chips.appendChild(b);
     });
+    var tools = h('<button type="button" class="jump-chip"><span class="jump-main">Tools</span><span class="jump-sub">Audiogram, scores, staging</span><span class="jump-arrow" aria-hidden="true">&rarr;</span></button>');
+    tools.addEventListener("click", function () { goTools(); });
+    chips.appendChild(tools);
     return row;
   }
 
@@ -1561,23 +1564,6 @@
    * panel that cycles through real cards from the deck, question then answer. */
   function buildHomeShowcase(root, mods) {
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var visible = TRACKS.filter(function (t) { return !t.hidden; });
-    var homeMarquee = null;
-    if (visible.length) {
-      var mq = h('<div class="home-marquee"><div class="hm-row"></div></div>');
-      var row = mq.querySelector(".hm-row");
-      [0, 1].forEach(function (copy) {
-        visible.forEach(function (t) {
-          var b = h('<button type="button" class="hm-item">' + esc(t.name) + '</button>');
-          if (copy) { b.setAttribute("aria-hidden", "true"); b.tabIndex = -1; }
-          b.addEventListener("click", function () { goTrack(t.id); });
-          row.appendChild(b);
-        });
-      });
-      if (reduce) mq.classList.add("static");
-      homeMarquee = mq;
-    }
-
     var pool = [];
     mods.forEach(function (m) {
       (m.cards || []).forEach(function (c) {
@@ -1630,9 +1616,8 @@
     }
     var jumpRow = buildJumpRow();
     var sec1 = h('<section class="home-sec home-sec-1"></section>');
-    if (homeMarquee) sec1.appendChild(homeMarquee);
     if (jumpRow) sec1.appendChild(jumpRow);
-    sec1.appendChild(peek);
+    (root.querySelector(".hl-side") || sec1).appendChild(peek);
     root.appendChild(sec1);
   }
 
@@ -1764,65 +1749,6 @@
     return TRACKS.filter(function (t) { return (t.category === "core" || t.category === "subspecialty") && modulesFor(t.id).length; });
   }
   /* Today's plan from existing data only: due cards first, then the next unread notes, then one case. */
-  function buildPlanItems(focus) {
-    var mods = focus === "all" ? window.JEFFENT.modules.filter(function (m) { var t = trackById(m.track); return t && (t.category === "core" || t.category === "subspecialty"); }) : modulesFor(focus);
-    var items = [];
-    var due = aggregateStats(mods).due;
-    if (due > 0) {
-      items.push({ id: "due:" + focus, label: "Review " + due + " due card" + (due === 1 ? "" : "s"), sub: focus === "all" ? "Across all modules" : esc((trackById(focus) || {}).name || ""), go: function () { if (focus === "all") goStudyAll(); else goTrack(focus); } });
-    }
-    var notes = 0;
-    mods.forEach(function (m) {
-      var list = (m.anatomy && m.anatomy.notes) || [];
-      for (var i = 0; i < list.length && notes < 2; i++) {
-        if (isLessonLearned(m.id, { kind: "note", index: i })) continue;
-        (function (mod, idx, n) {
-          items.push({ id: "note:" + mod.id + ":" + idx, label: "Read " + n.title, sub: esc(mod.title) + " &middot; ~" + noteMinutes(n.html) + " min read", go: function () { openNote(mod.id, idx); } });
-        })(m, i, list[i]);
-        notes++;
-        break;
-      }
-    });
-    var withCases = mods.filter(function (m) { return (m.cases || []).length; });
-    if (withCases.length) {
-      var day = Math.floor(Date.now() / 86400000);
-      var cm = withCases[day % withCases.length];
-      var ci = day % cm.cases.length;
-      items.push({ id: "case:" + cm.id + ":" + ci, label: "Case " + (ci + 1) + ": " + (cm.cases[ci].preview || teaserOf(cm.cases[ci].stem, 70)), sub: esc(cm.title) + " &middot; " + (cm.cases[ci].prompts || []).length + " questions", go: function () { openCase(cm.id, ci); } });
-    }
-    return items;
-  }
-  function buildPlanPanel() {
-    var panel = h('<section class="bento-panel bp-planpanel"><header><h3>Today\'s plan</h3></header><div class="plan-chips" role="group" aria-label="Focus area"></div><div class="plan-body"></div></section>');
-    var chipsEl = panel.querySelector(".plan-chips"), body = panel.querySelector(".plan-body");
-    var focus = lsGet(PLAN_FOCUS_KEY, null);
-    var options = [{ id: "all", name: "All" }].concat(planFocusTracks().map(function (t) { return { id: t.id, name: t.name.split(",")[0].replace(" & Neurotology", "").replace(" & Sinus", "").replace(" Oncology", "").replace(" & Trauma", "").replace(" Surgery & OSA", "").replace(" & Red Flags", "") }; }));
-    function paint() {
-      chipsEl.innerHTML = "";
-      options.forEach(function (o) {
-        var b = h('<button type="button" class="plan-chip' + (focus === o.id ? ' on' : '') + '" aria-pressed="' + (focus === o.id) + '">' + esc(o.name) + '</button>');
-        b.addEventListener("click", function () { focus = focus === o.id ? null : o.id; lsSet(PLAN_FOCUS_KEY, focus); paint(); });
-        chipsEl.appendChild(b);
-      });
-      body.innerHTML = "";
-      if (!focus) { body.appendChild(h('<p class="plan-prompt">Pick a focus area to build today\'s plan.</p>')); return; }
-      var done = planDone();
-      var items = buildPlanItems(focus);
-      if (!items.length) { body.appendChild(h('<p class="plan-prompt">Nothing queued for this area.</p>')); return; }
-      var left = items.filter(function (it) { return !done[it.id]; }).length;
-      var list = h('<ul class="plan-list"></ul>');
-      items.forEach(function (it) {
-        var li = h('<li class="plan-item' + (done[it.id] ? ' done' : '') + '"><button type="button" class="plan-check" role="checkbox" aria-checked="' + !!done[it.id] + '" aria-label="Mark done"></button><button type="button" class="plan-go"><span class="plan-label">' + esc(it.label) + '</span><span class="plan-sub">' + it.sub + '</span></button></li>');
-        li.querySelector(".plan-check").addEventListener("click", function () { planToggle(it.id); paint(); });
-        li.querySelector(".plan-go").addEventListener("click", it.go);
-        list.appendChild(li);
-      });
-      body.appendChild(list);
-      if (!left) body.appendChild(h('<p class="plan-prompt">Plan complete for today.</p>'));
-    }
-    paint();
-    return panel;
-  }
 
   /* ---------- "New in ENT literature" (data/research.json, built weekly by
      scripts/fetch-research.js from PubMed). Titles and links only. ---------- */
@@ -1897,6 +1823,7 @@
 
     var root = el("screen-home");
     root.innerHTML = "";
+    root.classList.toggle("is-new", agg.seen === 0);
     var heroSec = h('<section class="home-hero-sec" aria-label="Daily review"></section>');
 
     /* Unified bento dashboard: a single dark hero card holds the queue CTA,
@@ -1904,12 +1831,6 @@
      * due, and the mastery ring + due-today stat -- replacing the earlier
      * "hero beside two light stat tiles" split so mastery/due-today read as
      * part of the same at-a-glance panel instead of separate boxes. */
-    var dueTracks = TRACKS.map(function (t) {
-      var mods = modulesFor(t.id);
-      return { track: t, mods: mods, due: aggregateStats(mods).due };
-    }).filter(function (x) { return x.mods.length && x.due > 0; })
-      .sort(function (a, b) { return b.due - a.due; });
-
     var bento = h('<div class="home-bento"></div>');
     var activity7 = window.SRS.dailyActivity(7);
     var weakN = aggregateWeakCards().length + pqMissCount();
@@ -1927,7 +1848,6 @@
             (streak ? '<span><span data-count="' + streak + '">0</span>-day streak</span>' : '<span>No streak yet</span>') +
           "</div>" +
         "</div>" +
-        '<div class="bento-hero-scroller" role="list" aria-label="Subspecialties with cards due"></div>' +
         '<div class="bento-hero-metrics">' +
           '<button type="button" class="bento-metric bento-metric-mastery" aria-label="Overall mastery ' + pct + ' percent. ' + reviewedCount + ' of ' + allMods.length + ' modules reviewed. Open curriculum roadmap.">' +
             '<span class="bento-metric-ring">' + masteryRing(pct, "#9fc1ff", 46, false, "rgba(255,255,255,.16)") + '</span>' +
@@ -1953,28 +1873,13 @@
             '</span>' +
             '<span class="bento-metric-spark">' + sparklineSvg(activity7, 84, 26) + '</span>' +
           '</button>' +
-          '<button type="button" class="btn bento-start-btn">' + (agg.seen === 0 ? 'Start learning' : 'Start due queue') + ' (' + agg.due + ') &rarr;</button>' +
+          '<button type="button" class="btn bento-start-btn">' + (agg.seen === 0 ? 'Start learning' : 'Start due queue (' + agg.due + ')') + ' &rarr;</button>' +
         "</div>" +
       "</div>"
     );
     heroTile.querySelector(".bento-start-btn").addEventListener("click", goStudyAll);
     var streakChip = heroTile.querySelector(".bento-streak-chip");
     wireStreakHeatmap(streakChip);
-
-    var chipRack = heroTile.querySelector(".bento-hero-scroller");
-    if (dueTracks.length) {
-      dueTracks.forEach(function (x) {
-        var chip = h(
-          '<button type="button" class="bento-chip" role="listitem" style="--track-color:' + (x.track.color || "#fff") + '">' +
-            esc(x.track.name) + '<span class="bento-chip-count">' + x.due + "</span>" +
-          "</button>"
-        );
-        chip.addEventListener("click", function () { goTrack(x.track.id); });
-        chipRack.appendChild(chip);
-      });
-    } else {
-      chipRack.appendChild(h('<div class="bento-chip bento-chip-empty">All caught up, nothing due right now</div>'));
-    }
 
     /* Middle of the hero: a week of activity, mastery by subspecialty, and the weakest cards. */
     var panels = h('<div class="bento-panels"></div>');
@@ -1997,7 +1902,7 @@
     var cp = h(
       '<section class="bento-panel bp-activity"><header><h3>Last 7 days</h3><span class="bp-figure">' + weekLabel + '</span></header>' +
       '<div class="bp-chart" role="group" aria-label="Cards reviewed per day over the last 7 days">' + bars + '</div>' +
-      '<div class="bp-stats"><span><b>' + activeDays + '/7</b> active days</span><span><b>' + best + '</b> ' + peakLabel + '</span><span>' + (streak ? '<b>' + streak + '</b>-day streak' : 'No streak yet') + '</span>' +
+      '<div class="bp-stats"><span><b>' + best + '</b> ' + peakLabel + '</span><span>' + (streak ? '<b>' + streak + '</b>-day streak' : 'No streak yet') + '</span>' +
       '<label class="bp-goal-wrap">Daily goal <input type="number" class="bp-goal-in" min="0" max="999" inputmode="numeric" value="' + (dailyGoal || "") + '" placeholder="Set" aria-label="Daily review goal"></label></div></section>'
     );
     var chartEl = cp.querySelector(".bp-chart");
@@ -2024,74 +1929,32 @@
       c.addEventListener("mouseenter", on); c.addEventListener("focus", on);
       c.addEventListener("mouseleave", off); c.addEventListener("blur", off);
     });
-    /* Rings: done today, mastery, and streak toward a week. Circumference of each ring = 2 * PI * r. */
-    var doneToday = activity7[activity7.length - 1] || 0, goal = doneToday + agg.due;
-    var ringVals = [
-      { r: 96, v: goal ? doneToday / goal : 0, c: "#9fc1ff", label: "Done today", text: doneToday + " of " + goal },
-      { r: 76, v: pct / 100, c: "#6fd08a", label: "Mastery", text: pct + "%" },
-      { r: 56, v: Math.min(1, streak / 7), c: "#ffb020", label: "Streak", text: streak + " of 7 days" }
-    ];
-    var ringSvg = '<svg class="bp-rings" viewBox="0 0 220 220" role="img" aria-label="' + ringVals.map(function (x) { return x.label + " " + x.text; }).join(", ") + '">' +
-      ringVals.map(function (x) {
-        var C = 2 * Math.PI * x.r;
-        return '<circle cx="110" cy="110" r="' + x.r + '" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="12"/>' +
-          '<circle class="bp-ring" cx="110" cy="110" r="' + x.r + '" fill="none" stroke="' + x.c + '" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '" data-off="' + (C * (1 - Math.max(0.02, x.v))).toFixed(1) + '" transform="rotate(-90 110 110)"/>';
+    /* Week wheel: one segment per day, filled when that day had a review. */
+    var SEG = 2 * Math.PI * 40 / 7;
+    var wheel = h('<div class="bp-wheel"><svg viewBox="0 0 100 100" role="img" aria-label="' + activeDays + ' of the last 7 days active">' +
+      activity7.map(function (v, i) {
+        return '<circle cx="50" cy="50" r="40" fill="none" stroke-width="10" class="bp-seg' + (v > 0 ? ' on' : '') + '" stroke-dasharray="' + (SEG - 3).toFixed(1) + ' ' + (SEG * 7 - SEG + 3).toFixed(1) + '" stroke-dashoffset="' + (-SEG * i).toFixed(1) + '" transform="rotate(-90 50 50)"/>';
       }).join("") +
-      '<text x="110" y="112" text-anchor="middle" class="bp-ring-n">' + agg.due + '</text><text x="110" y="132" text-anchor="middle" class="bp-ring-l">due today</text></svg>';
-    var rp = h(
-      '<section class="bento-panel bp-ringpanel"><header><h3>Today</h3></header><div class="bp-ringwrap">' + ringSvg +
-      '<ul class="bp-legend">' + ringVals.map(function (x) { return '<li' + (x.label === "Streak" ? ' class="bp-streak-row" tabindex="0" role="button" aria-label="Streak. Show cards reviewed in the last 30 days."' : '') + '><i style="background:' + x.c + '"></i><span>' + x.label + '</span><b>' + x.text + '</b></li>'; }).join("") + '</ul></div></section>'
-    );
-    var planPanelEl = buildPlanPanel();
-    var streakRow = rp.querySelector(".bp-streak-row");
-    if (streakRow) wireStreakHeatmap(streakRow);
-
-    /* Count the due number up once, unless motion is reduced. */
-    (function () {
-      var n = rp.querySelector(".bp-ring-n");
-      var target = n ? parseInt(n.textContent, 10) : 0;
-      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (!n || !target || reduced || seenIntro) return;
-      var t0 = null;
-      function tick(ts) {
-        if (t0 === null) t0 = ts;
-        var k = Math.min(1, (ts - t0) / 900);
-        n.textContent = Math.round(target * (1 - Math.pow(1 - k, 3)));
-        if (k < 1) window.requestAnimationFrame(tick);
-      }
-      n.textContent = "0";
-      window.requestAnimationFrame(tick);
-    })();
+      '<text x="50" y="52" text-anchor="middle" class="bp-wheel-n">' + activeDays + '/7</text><text x="50" y="66" text-anchor="middle" class="bp-wheel-l">days</text></svg></div>');
+    var week = h('<div class="bp-week"></div>');
+    cp.insertBefore(week, chartEl);
+    week.appendChild(wheel);
+    week.appendChild(chartEl);
 
     if (seenIntro) {
       heroSec.classList.add("home-static");
-      rp.querySelectorAll(".bp-ring").forEach(function (el) { el.style.strokeDashoffset = el.getAttribute("data-off"); });
       cp.classList.add("is-in");
     } else (window.requestAnimationFrame || setTimeout)(function () {
-      (window.requestAnimationFrame || setTimeout)(function () {
-        rp.querySelectorAll(".bp-ring").forEach(function (el) { el.style.strokeDashoffset = el.getAttribute("data-off"); });
-        cp.classList.add("is-in");
-      });
+      (window.requestAnimationFrame || setTimeout)(function () { cp.classList.add("is-in"); });
     });
-    /* Lighter hero: start button first, ring and plan in a green panel, chart below. */
+    /* Lighter hero: start button on the left, a sample card on the right, the week below. */
     heroSec.classList.add("hero-light");
     var heroLeft = h('<div class="hl-left"></div>');
     heroLeft.appendChild(heroTile.querySelector(".bento-hero-top"));
     heroLeft.appendChild(heroTile.querySelector(".bento-start-btn"));
-    heroLeft.appendChild(heroTile.querySelector(".bento-hero-scroller"));
     heroLeft.appendChild(heroTile.querySelector(".bento-hero-metrics"));
     var heroSide = h('<div class="hl-side"></div>');
-    heroSide.appendChild(rp);
-    heroSide.appendChild(planPanelEl);
-    var chartDet = h('<details class="hl-chart-det"><summary>Last 7 days</summary></details>');
-    chartDet.appendChild(cp);
-    panels.appendChild(chartDet);
-    if (window.matchMedia) {
-      var wideMq = window.matchMedia("(min-width: 700px)");
-      chartDet.open = wideMq.matches;
-      var onWide = function (e) { chartDet.open = e.matches; };
-      if (wideMq.addEventListener) wideMq.addEventListener("change", onWide); else if (wideMq.addListener) wideMq.addListener(onWide);
-    } else { chartDet.open = true; }
+    panels.appendChild(cp);
     heroTile.appendChild(heroLeft);
     heroTile.appendChild(heroSide);
     heroTile.appendChild(panels);
@@ -2259,7 +2122,238 @@
        Home use the same per-tile cascade instead of the whole grid fading
        in as one block. */
     restaggerHomeGrid(grid, list);
-    pager = initHomePaging([heroSec, sec1El(root)]);
+    buildHomeHub(root);
+  }
+
+  /* Progress tab: a board of tiles drawn only from this browser's own review history. */
+  function buildProgressBoard(pane, week, chip) {
+    var DAY = 86400000, start = new Date(); start.setHours(0, 0, 0, 0);
+    var mods = window.JEFFENT.modules, all = aggregateStats(mods);
+    var count = { fresh: 0, learning: 0, review: 0, mastered: 0 }, ahead = [0, 0, 0, 0, 0, 0, 0], weak = 0;
+    mods.forEach(function (m) {
+      weak += window.SRS.weakCards(m.id, m.cards || []).length;
+      (m.cards || []).forEach(function (c) {
+        var i = window.SRS.cardInfo(m.id, c.id);
+        if (i.status === "suspended") return;
+        if (i.status === "new") { count.fresh++; return; }
+        count[i.box >= 5 ? "mastered" : i.status]++;
+        var d = Math.max(0, Math.floor((i.due - start.getTime()) / DAY));
+        if (d < 7) ahead[d]++;
+      });
+    });
+    var month = window.SRS.dailyActivity(30), goal = parseInt(lsGet("jeffent.dailyGoal", 0), 10) || 0;
+    var sum = function (a) { return a.reduce(function (x, y) { return x + y; }, 0); };
+    var dateAt = function (offset) { var d = new Date(start.getTime() + offset * DAY + DAY / 2); return (d.getMonth() + 1) + "/" + d.getDate(); };
+
+    function tile(cls, title, body) { return h('<section class="pt ' + cls + '"><h3>' + title + '</h3>' + body + '</section>'); }
+
+    function line(vals) {
+      var top = Math.max.apply(null, vals.concat(4, goal));
+      var mark = goal ? (96 - goal / top * 90).toFixed(1) : null;
+      var pts = vals.map(function (v, i) { return (i * 300 / (vals.length - 1)).toFixed(1) + "," + (96 - v / top * 90).toFixed(1); }).join(" ");
+      return '<svg class="pt-line" viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="' + sum(vals) + ' reviews in the last 30 days">' +
+        '<polygon points="0,100 ' + pts + ' 300,100"/><polyline points="' + pts + '"/>' +
+        (mark ? '<line class="pt-goal" x1="0" x2="300" y1="' + mark + '" y2="' + mark + '"/>' : "") + '</svg>' +
+        '<div class="pt-axis"><span>' + dateAt(1 - vals.length) + '</span><span>' + dateAt(0) + '</span></div>';
+    }
+    function dots(vals, offset, unit) {
+      var top = Math.max.apply(null, vals.concat(1));
+      return '<div class="pt-dots">' + vals.map(function (v, i) {
+        var n = v ? Math.max(1, Math.round(v / top * 6)) : 0, col = "";
+        for (var k = 0; k < Math.max(1, n); k++) col += '<i' + (n ? '' : ' class="off"') + '></i>';
+        return '<span data-tip="' + dateAt(i + offset) + ': ' + v + ' ' + unit + '">' + col + '</span>';
+      }).join("") + '</div>';
+    }
+
+    var total = count.fresh + count.learning + count.review + count.mastered;
+    var parts = [["Mastered", count.mastered, "var(--home-green)"], ["In review", count.review, "var(--accent)"], ["Learning", count.learning, "#e0a030"], ["New", count.fresh, "var(--line)"]];
+    var at = 0;
+    var stops = parts.map(function (x) {
+      var from = at; at += total ? x[1] / total * 100 : 0;
+      return x[2] + " " + from.toFixed(2) + "% " + at.toFixed(2) + "%";
+    }).join(", ");
+
+    var board = h('<div class="pboard"></div>');
+    board.appendChild(tile("pt-trend", "Reviews, last 30 days", '<div class="pt-big">' + sum(month) + '</div>' + line(month)));
+
+    var tracks = tile("pt-tracks", "Mastery", '<div class="pt-big">' + (all.total ? Math.round(all.mastered / all.total * 100) : 0) + '%</div><div class="pt-icons"></div>');
+    var icons = tracks.querySelector(".pt-icons");
+    TRACKS.forEach(function (t) {
+      var st = aggregateStats(modulesFor(t.id));
+      if (!st.total) return;
+      var pc = Math.round(st.mastered / st.total * 100);
+      var cell = h('<button type="button" class="pt-icon"' + (t.color ? ' style="--track-color:' + t.color + '"' : '') + ' aria-label="' + esc(t.name) + ', ' + pc + '% mastered" data-tip="' + esc(t.name) + '">' +
+        trackBadge(t, "", 20) + '<em>' + pc + '%</em><i><b style="width:' + pc + '%"></b></i></button>');
+      cell.addEventListener("click", function () { goTrack(t.id); });
+      icons.appendChild(cell);
+    });
+    board.appendChild(tracks);
+
+    board.appendChild(tile("pt-status", "Cards",
+      '<div class="pt-wheelrow"><div class="pt-wheel" style="background:conic-gradient(' + stops + ')"><span><b>' + total + '</b>cards</span></div>' +
+      '<ul>' + parts.map(function (x) { return '<li><i style="background:' + x[2] + '"></i>' + x[0] + '<b>' + x[1] + '</b></li>'; }).join("") + '</ul></div>'));
+
+    var goalBox = week && week.querySelector(".bp-goal-wrap");
+    if (goalBox) board.querySelector(".pt-trend").appendChild(goalBox);
+
+    board.appendChild(tile("pt-two", "Due, next 7 days", '<div class="pt-big">' + sum(ahead) + '</div>' + dots(ahead, 0, "due")));
+
+    var focus = h('<button type="button" class="pt pt-weak"><h3>Areas for improvement</h3><div class="pt-big">' + weak + '</div><span>Review &rarr;</span></button>');
+    focus.addEventListener("click", goWeakSpots);
+    board.appendChild(focus);
+
+    if (chip) pane.appendChild(chip);
+    pane.classList.add("hero-light");
+    pane.appendChild(board);
+  }
+
+  /* Today's plan from existing data only: due cards first, then the next unread notes, then one case. */
+  function buildPlanItems(focus) {
+    var mods = focus === "all" ? window.JEFFENT.modules.filter(function (m) { var t = trackById(m.track); return t && (t.category === "core" || t.category === "subspecialty"); }) : modulesFor(focus);
+    var items = [];
+    var due = aggregateStats(mods).due;
+    if (due > 0) {
+      items.push({ id: "due:" + focus, label: "Review " + due + " due card" + (due === 1 ? "" : "s"), sub: focus === "all" ? "Across all modules" : esc((trackById(focus) || {}).name || ""), go: function () { if (focus === "all") goStudyAll(); else goTrack(focus); } });
+    }
+    var notes = 0;
+    mods.forEach(function (m) {
+      var list = (m.anatomy && m.anatomy.notes) || [];
+      for (var i = 0; i < list.length && notes < 2; i++) {
+        if (isLessonLearned(m.id, { kind: "note", index: i })) continue;
+        (function (mod, idx, n) {
+          items.push({ id: "note:" + mod.id + ":" + idx, label: "Read " + n.title, sub: esc(mod.title) + " &middot; ~" + noteMinutes(n.html) + " min read", go: function () { openNote(mod.id, idx); } });
+        })(m, i, list[i]);
+        notes++;
+        break;
+      }
+    });
+    var withCases = mods.filter(function (m) { return (m.cases || []).length; });
+    if (withCases.length) {
+      var day = Math.floor(Date.now() / 86400000);
+      var cm = withCases[day % withCases.length];
+      var ci = day % cm.cases.length;
+      items.push({ id: "case:" + cm.id + ":" + ci, label: "Case " + (ci + 1) + ": " + (cm.cases[ci].preview || teaserOf(cm.cases[ci].stem, 70)), sub: esc(cm.title) + " &middot; " + (cm.cases[ci].prompts || []).length + " questions", go: function () { openCase(cm.id, ci); } });
+    }
+    return items;
+  }
+  function buildPlanPanel() {
+    var panel = h('<section class="bento-panel bp-planpanel"><header><h3>Today\'s plan</h3></header><div class="plan-chips" role="group" aria-label="Focus area"></div><div class="plan-body"></div></section>');
+    var chipsEl = panel.querySelector(".plan-chips"), body = panel.querySelector(".plan-body");
+    var focus = lsGet(PLAN_FOCUS_KEY, null);
+    var options = [{ id: "all", name: "All" }].concat(planFocusTracks().map(function (t) { return { id: t.id, name: t.name.split(",")[0].replace(" & Neurotology", "").replace(" & Sinus", "").replace(" Oncology", "").replace(" & Trauma", "").replace(" Surgery & OSA", "").replace(" & Red Flags", "") }; }));
+    function paint() {
+      chipsEl.innerHTML = "";
+      options.forEach(function (o) {
+        var b = h('<button type="button" class="plan-chip' + (focus === o.id ? ' on' : '') + '" aria-pressed="' + (focus === o.id) + '">' + esc(o.name) + '</button>');
+        b.addEventListener("click", function () { focus = focus === o.id ? null : o.id; lsSet(PLAN_FOCUS_KEY, focus); paint(); });
+        chipsEl.appendChild(b);
+      });
+      body.innerHTML = "";
+      if (!focus) { body.appendChild(h('<p class="plan-prompt">Pick a focus area to build today\'s plan.</p>')); return; }
+      var done = planDone();
+      var items = buildPlanItems(focus);
+      if (!items.length) { body.appendChild(h('<p class="plan-prompt">Nothing queued for this area.</p>')); return; }
+      var left = items.filter(function (it) { return !done[it.id]; }).length;
+      var list = h('<ul class="plan-list"></ul>');
+      items.forEach(function (it) {
+        var li = h('<li class="plan-item' + (done[it.id] ? ' done' : '') + '"><button type="button" class="plan-check" role="checkbox" aria-checked="' + !!done[it.id] + '" aria-label="Mark done"></button><button type="button" class="plan-go"><span class="plan-label">' + esc(it.label) + '</span><span class="plan-sub">' + it.sub + '</span></button></li>');
+        li.querySelector(".plan-check").addEventListener("click", function () { planToggle(it.id); paint(); });
+        li.querySelector(".plan-go").addEventListener("click", it.go);
+        list.appendChild(li);
+      });
+      body.appendChild(list);
+      if (!left) body.appendChild(h('<p class="plan-prompt">Plan complete for today.</p>'));
+    }
+    paint();
+    return panel;
+  }
+
+  /* Dashboard main panel: today's rings, then the plan. */
+  function buildTodayPanel() {
+    var agg = aggregateStats(window.JEFFENT.modules), streak = getStreak();
+    var doneToday = window.SRS.dailyActivity(1)[0] || 0, goal = doneToday + agg.due;
+    var pct = agg.total ? Math.round((agg.mastered / agg.total) * 100) : 0;
+    var vals = [
+      { r: 96, v: goal ? doneToday / goal : 0, c: "#9fc1ff", label: "Done today", text: doneToday + " of " + goal },
+      { r: 76, v: pct / 100, c: "#6fd08a", label: "Mastery", text: pct + "%" },
+      { r: 56, v: Math.min(1, streak / 7), c: "#ffb020", label: "Streak", text: streak + " of 7 days" }
+    ];
+    var svg = '<svg class="bp-rings" viewBox="0 0 220 220" aria-hidden="true">' + vals.map(function (x) {
+      var C = 2 * Math.PI * x.r, ring = '<circle cx="110" cy="110" r="' + x.r + '" fill="none" stroke-width="12"';
+      return ring + ' stroke="rgba(255,255,255,.1)"/>' + ring + ' class="bp-ring" stroke="' + x.c + '" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - Math.max(0.02, x.v))).toFixed(1) + '" transform="rotate(-90 110 110)"/>';
+    }).join("") + '<text x="110" y="112" text-anchor="middle" class="bp-ring-n">' + agg.due + '</text><text x="110" y="132" text-anchor="middle" class="bp-ring-l">due today</text></svg>';
+    var panel = h('<section class="today hero-light"><h3>Today</h3><div class="today-rings">' + svg + '<ul class="bp-legend">' +
+      vals.map(function (x) { return '<li><i style="background:' + x.c + '"></i><span>' + x.label + '</span><b>' + x.text + '</b></li>'; }).join("") + '</ul></div></section>');
+    panel.appendChild(buildPlanPanel());
+    return panel;
+  }
+
+  /* Home is one container with three tabs. The pieces are built by renderHome() and moved into place here. */
+  var homeTab = "dashboard";
+  function buildHomeHub(root) {
+    var q = function (sel) { return root.querySelector(sel); };
+    var tabs = [["dashboard", "Dashboard"], ["progress", "Progress"], ["subspecialty", "Subspecialties"]];
+    var hub = h('<div class="hub"><div class="hub-tabs" role="tablist" aria-label="Home views"><i class="hub-pill" aria-hidden="true"></i>' +
+      tabs.map(function (t) { return '<button type="button" role="tab" id="hubtab-' + t[0] + '" aria-controls="hub-' + t[0] + '" data-tab="' + t[0] + '">' + t[1] + '</button>'; }).join("") +
+      '</div>' + tabs.map(function (t) { return '<div class="hub-pane" role="tabpanel" id="hub-' + t[0] + '" aria-labelledby="hubtab-' + t[0] + '"></div>'; }).join("") + '</div>');
+    var dash = hub.querySelector("#hub-dashboard"), prog = hub.querySelector("#hub-progress"), subs = hub.querySelector("#hub-subspecialty");
+
+    var top = q(".bento-hero-top"), start = q(".bento-start-btn"), peek = q(".home-peek"), jump = q(".jump-row");
+    var metrics = q(".bento-hero-metrics"), week = q(".bp-activity"), sec2 = q(".home-sec-2"), feed = q(".research-sec");
+    var chip = top && top.querySelector(".bento-streak-chip");
+
+    var grid = h('<div class="hub-grid"><div class="hub-main"></div><div class="hub-side"></div></div>');
+    if (top) dash.appendChild(top);
+    grid.firstChild.appendChild(buildTodayPanel());
+    if (peek) grid.lastChild.appendChild(peek);
+    if (start) grid.lastChild.appendChild(start);
+    if (jump) grid.lastChild.appendChild(jump);
+    dash.appendChild(grid);
+    if (feed) dash.appendChild(feed);
+
+    buildProgressBoard(prog, week, chip);
+    if (sec2) subs.appendChild(sec2);
+
+    [].forEach.call(root.querySelectorAll(":scope > .home-sec, :scope > .home-hero-sec"), function (n) { n.remove(); });
+    root.insertBefore(hub, root.firstChild);
+
+    var buttons = [].slice.call(hub.querySelectorAll('[role="tab"]'));
+    var pill = hub.querySelector(".hub-pill");
+    function placePill() {
+      var on = hub.querySelector('[role="tab"][aria-selected="true"]');
+      if (!on || !on.offsetWidth) return;
+      pill.style.width = on.offsetWidth + "px";
+      pill.style.transform = "translateX(" + on.offsetLeft + "px)";
+    }
+    function onResize() {
+      if (!document.body.contains(hub)) { window.removeEventListener("resize", onResize); return; }
+      placePill();
+    }
+    window.addEventListener("resize", onResize);
+    if (window.ResizeObserver) new window.ResizeObserver(placePill).observe(hub.querySelector(".hub-tabs"));
+    function show(id) {
+      homeTab = id;
+      buttons.forEach(function (b) {
+        var on = b.getAttribute("data-tab") === id;
+        b.setAttribute("aria-selected", on ? "true" : "false");
+        b.tabIndex = on ? 0 : -1;
+      });
+      [].forEach.call(hub.querySelectorAll(".hub-pane"), function (p) { p.hidden = p.id !== "hub-" + id; });
+      placePill();
+      /* the filter pill and grid lines measure themselves, so they need a nudge once visible */
+      window.dispatchEvent(new Event("resize"));
+    }
+    buttons.forEach(function (b, i) {
+      b.addEventListener("click", function () { show(b.getAttribute("data-tab")); });
+      b.addEventListener("keydown", function (e) {
+        var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        var n = buttons[(i + d + buttons.length) % buttons.length];
+        show(n.getAttribute("data-tab")); n.focus();
+      });
+    });
+    show(homeTab);
   }
 
   function sec1El(root) { return root.querySelector(".home-sec-1"); }
@@ -5560,8 +5654,8 @@
       });
     });
   }
-  var SIDEBAR_BP = 1040; /* matches the CSS breakpoint where the drawer becomes a rail */
-  /* At >=1040px the toggle collapses/expands the persistent rail (state
+  var SIDEBAR_BP = 760; /* matches the CSS breakpoint where the drawer becomes a rail */
+  /* At >=760px the toggle collapses/expands the persistent rail (state
      remembered in localStorage). Below that it's the original mobile
      overlay drawer -- two different mechanisms sharing one button. */
   function toggleNav() {
