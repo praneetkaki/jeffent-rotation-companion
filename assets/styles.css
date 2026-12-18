@@ -4065,3 +4065,6 @@ li.pearl-note { list-style-position: inside; }
 /* Next lesson: full row, left aligned */
 .lesson-foot .lesson-next { grid-column: 1 / -1; justify-content: flex-start; text-align: left; }
 .lesson-foot .lesson-next:first-child { border-top: 0; }
+/* Side rail runs to the top of the window, behind the top bar, so page overscroll never shows white above it */
+.sidenav { top: 0; padding-top: calc(var(--topbar-h, 73px) + var(--sp-16)); overscroll-behavior: contain; }
+html { background: var(--ground); }
