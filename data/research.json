@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-21",
  "items": [
   {
    "pmid": "42954986",
@@ -60,16 +60,6 @@
    "type": "Meta-analysis",
    "doi": "10.1002/alr.70290",
    "url": "https://pubmed.ncbi.nlm.nih.gov/42927434/"
-  },
-  {
-   "pmid": "42886997",
-   "title": "Cochlear Implantation and Cognitive Function in Adults: A Systematic Review and Meta-analysis",
-   "authors": "Joyce CA, Zhang K, Stultiens JJA et al.",
-   "journal": "Otol Neurotol",
-   "date": "2026-10-16",
-   "type": "Meta-analysis",
-   "doi": "10.1097/MAO.0000000000005085",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42886997/"
   }
  ]
 }
