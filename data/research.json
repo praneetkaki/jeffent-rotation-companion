@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "items": [
   {
    "pmid": "42954986",
@@ -22,6 +22,46 @@
    "url": "https://pubmed.ncbi.nlm.nih.gov/42954970/"
   },
   {
+   "pmid": "43198147",
+   "title": "Efficacy and safety of acid suppression therapy in infants with laryngomalacia: A systematic review",
+   "authors": "Gomes PM, Santos M, Veloso I et al.",
+   "journal": "Int J Pediatr Otorhinolaryngol",
+   "date": "2026-12-16",
+   "type": "Systematic review",
+   "doi": "10.1016/j.ijporl.2026.113113",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43198147/"
+  },
+  {
+   "pmid": "43160128",
+   "title": "Topical intranasal steroids versus watchful waiting for otitis media with effusion in children: A randomized controlled trial assessing hearing outcomes",
+   "authors": "Bhatti HM, Zahid B, Samee MA et al.",
+   "journal": "Int J Pediatr Otorhinolaryngol",
+   "date": "2026-12-09",
+   "type": "Randomized trial",
+   "doi": "10.1016/j.ijporl.2026.113103",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43160128/"
+  },
+  {
+   "pmid": "43142795",
+   "title": "Beyond mean outcomes: a randomized-trial meta-analysis of child-level clinical states after adenotonsillar surgery versus watchful waiting in nonsevere pediatric sleep-disordered breathing",
+   "authors": "Gladyshev I, Gripas D",
+   "journal": "Int J Pediatr Otorhinolaryngol",
+   "date": "2026-12-05",
+   "type": "Meta-analysis",
+   "doi": "10.1016/j.ijporl.2026.113100",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43142795/"
+  },
+  {
+   "pmid": "43097855",
+   "title": "Cerebrospinal fluid leak in children following endoscopic endonasal skull base reconstruction: A systematic review and meta-analysis",
+   "authors": "Mathew K, Gagnon J, Chow C et al.",
+   "journal": "Int J Pediatr Otorhinolaryngol",
+   "date": "2026-11-26",
+   "type": "Meta-analysis",
+   "doi": "10.1016/j.ijporl.2026.113045",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43097855/"
+  },
+  {
    "pmid": "43074150",
    "title": "Clinical and Demographic Factors Associated With Treatment Response in a Tinnitus Clinical Trial",
    "authors": "Yazdani Y, Lee EJ, Bhatt K et al.",
@@ -42,24 +82,14 @@
    "url": "https://pubmed.ncbi.nlm.nih.gov/42981808/"
   },
   {
-   "pmid": "42950530",
-   "title": "Evaluating the usefulness and reporting quality of randomized clinical trials for pediatric tonsillectomy pharmacologic interventions: A systematic assessment",
-   "authors": "Lackey M, Calvert N, Forbes C et al.",
-   "journal": "Int J Pediatr Otorhinolaryngol",
-   "date": "2026-10-28",
+   "pmid": "42958743",
+   "title": "Immunotherapy for Head and Neck Cutaneous Squamous Cell Carcinoma with Perineural Spread: A Systematic Review",
+   "authors": "Paris J, Tsimiklis J, Agarwal A et al.",
+   "journal": "Head Neck",
+   "date": "2026-10-30",
    "type": "Systematic review",
-   "doi": "10.1016/j.ijporl.2026.113061",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42950530/"
-  },
-  {
-   "pmid": "42927434",
-   "title": "Olfactory Training and Patient-Centered Outcomes Beyond Smell: A Systematic Review and Meta-Analysis",
-   "authors": "Kim JS, Lazieh S, Joseph E et al.",
-   "journal": "Int Forum Allergy Rhinol",
-   "date": "2026-10-25",
-   "type": "Meta-analysis",
-   "doi": "10.1002/alr.70290",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42927434/"
+   "doi": "10.1002/hed.70533",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42958743/"
   }
  ]
 }
